@@ -155,7 +155,7 @@ It is important to note that although
 \cref{eq:diffraction_intensity_moments} and
 \cref{eq:diffraction_intensity} use the same basis functions, the two
 represent different decompositions.  In
-\cref{eq:diffraction_intensity} the amplitudes are decomposed into
+\cref{eq:diffraction_intensity}, the amplitudes are decomposed into
 spherical harmonics, \ie partial-wave amplitudes, whereas in
 \cref{eq:diffraction_intensity_moments} the intensity is decomposed.
 Whereas the former decomposition is based on a physics model of the
@@ -164,7 +164,7 @@ advantage of the moment decomposition is that it is unique, whereas
 the partial-wave decomposition may have mathematical as well as
 statistical ambiguities (see \eg\ \refCite{Chung:1997qd}).  Another
 advantage of the moment decomposition is that the moments can be
-rather easily calculated from the data, which will be discussed in
+rather easily calculated from data, which will be discussed in
 \cref{sec:diffraction:moments_data}.  The downside of this approach is
 that the physics interpretation of the moments is difficult because
 they are only indirectly related to the partial-wave amplitudes.  This
@@ -367,9 +367,17 @@ it follows that
   = (-1)^M \sqrt{\frac{4 \pi}{2 L + 1}}\, \int_{4 \pi}\!\!\!\! \dif{\Omega}\, \intensity(\Omega)\, Y_L^{(-M) *}(\Omega)
   = (-1)^M\, H(L, -M).
 \end{equation}
+From the above, it is clear that in particular for $M = 0$, we have
+\begin{equation}
+  \label{eq:diffraction_HL0_real}
+  H^*(L, 0)
+  = H(L, 0),
+  ~\text{\ie}\quad
+  H(L, 0) \in \mathbb{R}.
+\end{equation}
 
-Alternatively, we can derive \cref{eq:diffraction_moment_sym_1} by
-using \cref{eq:diffraction_moments_pw_norm} plus the fact that the
+We can derive \cref{eq:diffraction_moment_sym_1} in an alternative way
+by using \cref{eq:diffraction_moments_pw_norm} plus the fact that the
 spin-density matrix is Hermitian,
 \ie
 \begin{equation}
@@ -426,8 +434,9 @@ that the intensity function in
   ={}& \sum_{L = 0}^\infty \sqrt{\frac{2 L + 1}{4 \pi}} \sum_{M = 0}^{L} (2 - \delta_{M 0})\, \Re{H(L, M)\, Y_L^M(\Omega)}. &&
 \end{flalign}
 For the last step, we have used that $Y_L^0(\Omega)$ and hence also
-$H(L, 0)$ are real-valued by construction.  Due to the above, we only
-have to calculate the moments with $M \geq 0$.
+$H(L, 0)$ are real-valued by construction (see
+\cref{eq:diffraction_HL0_real}).  Due to the above, we only have to
+calculate the moments with $M \geq 0$.
 
 In addition to the symmetry properties of the spherical harmonics, we
 can also exploit the symmetry properties of the $X$~spin-density
@@ -445,9 +454,9 @@ given by
   P
   = P_1\, P_2\, (-1)^\ell.
 \end{equation}
-Assuming that $X$~decays into two daughter particles with identical
-parity, \eg two pseudoscalars such as $\etaOrPr \pi$,
-\cref{eq:diffraction_spin_dens_parity_general} simplifies to
+Inserting the above into
+\cref{eq:diffraction_spin_dens_parity_general}, yields the simpler
+relation
 \begin{equation}
   \label{eq:diffraction_spin_dens_parity}
   \varrho^{\ell\, \ell'}_{m\, m'}
@@ -498,7 +507,7 @@ obtain
   \mustBeEq{}&
   \sqrt{\frac{4 \pi}{2 L + 1}}\, \int_{4 \pi}\!\!\!\! \dif{\Omega}\, \intensity(\Omega)\, y_L^M(\theta) \sBrk[2]{\cos(M \phi) + \imag \sin(M \phi)},
 \end{align}
-wich must hold for all $\Omega = (\theta, \phi)$.  Consequently,
+which must hold for all $\Omega = (\theta, \phi)$.  Consequently,
 \begin{align}
   \label{eq:diffraction_moments_imag}
   0
@@ -935,7 +944,7 @@ expectation value \wrt~$N$, we get
 where we have used that $\cov[1]{w\, f_{L M}(\Omega), w\, f_{L'
 M'}(\Omega)}$ is independent of~$N$.  Utilizing the linearity of the
 expectation-value operator and the fact that the events are
-identically distributed according to $\mathcal{I}(\Omega)$, we obtain
+identically distributed according to $\intensity(\Omega)$, we obtain
 \begin{equation}
   \exptVal[1]{\orPr{S} | N}
   = \exptVal[4]{\sum_{i = 1}^N w_i\, f_{\orPr{L} \orPr{M}}(\Omega_i)}
@@ -1041,26 +1050,27 @@ moments\footnote{\Confer
   = \sqrt{\frac{4 \pi}{2 L + 1}}\, \int_{4 \pi}\!\!\!\! \dif{\Omega}\, \intensity_\text{meas}(\Omega)\, Y_L^{M *}(\Omega)
   = \sqrt{\frac{4 \pi}{2 L + 1}}\, \int_{4 \pi}\!\!\!\! \dif{\Omega}\, \eta(\Omega)\, \intensity(\Omega)\, Y_L^{M *}(\Omega).
 \end{equation}
-Note that \cref{eq:diffraction_moment_sym_1} still holds for the
-measured moments, because it is related only to the symmetry
-properties of the spherical harmonics in \cref{eq:spherical_harm_sym}.
-This means that we have to calculate the measured moments only for $M
-\geq
-0$.\footnote{\label{fn:real_valued_spherical_harmonics}Alternatively,
-one could use the real-valued spherical harmonics $Y_{L M}$ as
-defined, for example, in \refsCite{wikipedia:sphericalHarm,Jones:2023}
-with $-L \leq M \leq +L$.  By convention, the real-valued spherical
-harmonics $Y_{L M}$ are written with $M$~in the subscript, whereas the
+Note that \cref{eq:diffraction_moment_sym_1,eq:diffraction_HL0_real}
+still hold for the measured moments, because they are related only to
+the symmetry properties of the spherical harmonics in
+\cref{eq:spherical_harm_sym}.  This means that $H_\text{meas}(L, 0)
+\in \mathbb{R}$ and that we have to calculate the measured moments
+only for $M \geq 0$.
+\footnote{\label{fn:real_valued_spherical_harmonics}Alternatively, one
+could use the real-valued spherical harmonics $Y_{L M}$ as defined,
+for example, in \refsCite{wikipedia:sphericalHarm,Jones:2023} with $-L
+\leq M \leq +L$.  By convention, the real-valued spherical harmonics
+$Y_{L M}$ are written with $M$~in the subscript, whereas the
 complex-valued spherical harmonics $Y_L^M$ have $M$~in the
-superscript.}  In contrast, the measured moments do not satisfy
-\cref{eq:diffraction_moment_real}.  This is because
+superscript.}  In contrast, the measured moments do in general not
+satisfy \cref{eq:diffraction_moment_real}.  This is because
 \cref{eq:diffraction_moment_real} was derived using the symmetry
 property of the physical moments in
 \cref{eq:diffraction_moment_sym_2}, which we derived from parity
 conservation and the symmetry properties of the Clebsch-Gordan
 coefficients.  However, since $\eta(\Omega)$ can be an arbitrary
-function, the measured moments do in general not have this symmetry
-property and are hence complex-valued.
+function, the measured moments do not have this symmetry property and
+are hence complex-valued.
 
 Inserting the moment decomposition for the physical intensity distribution
 from \cref{eq:diffraction_intensity_moments_real} into
@@ -1077,13 +1087,11 @@ from \cref{eq:diffraction_intensity_moments_real} into
   y_{L'}^{M'}(\theta)\, \cos(M'\, \phi)\, \eta(\Omega)\, Y_L^{M *}(\Omega)}{\equiv I^\text{acc}_{L M\, L' M'}},
 \end{align}
 which is equivalent to Eqs.~(B3) and~(B4) in \refCite{E852:1999xev}.
-Here, the $I^\text{acc}_{L M\, L' M'}$ are the overlap integrals of
-the spherical harmonics in the accepted phase space.
-
-Note that the acceptance integrals $I^\text{acc}_{L M\, L' M'}$
-defined in \cref{eq:diffraction_moments_meas2} are in general
-complex-valued.  Inserting \cref{eq:small_y_def} into this definition,
-we get
+Here, we defined the acceptance integrals $I^\text{acc}_{L M\, L' M'}$
+as the overlap integrals of the spherical harmonics in the accepted
+phase space.  Note that the acceptance integrals are in general
+complex-valued.  To see this, we insert \cref{eq:small_y_def} into the
+definition in \cref{eq:diffraction_moments_meas2}:
 \begin{equation}
   \label{eq:diffraction_integral_matrix_detail}
   I^\text{acc}_{L M\, L' M'}
@@ -1092,15 +1100,16 @@ we get
   \int_{-\pi}^{+\pi}\!\!\! \dif{\phi}\,
   \cos(M' \phi)\, \eta(\theta, \phi)\, \sBrk[2]{\cos(M \phi) - \imag \sin(M \phi)}.
 \end{equation}
-This means that
+Consequently,
 \begin{equation}
   \Im{I^\text{acc}_{L M\, L' M'}}
   = -\sqrt{\dfrac{2 L' + 1}{2 L + 1}}\, (2 - \delta_{M' 0})
   \int_{-1}^{+1}\!\!\! \dif{\cos \theta}\, y_L^M(\theta)\, y_{L'}^{M'}(\theta)
   \int_{-\pi}^{+\pi}\!\!\! \dif{\phi}\,
-  \cos(M' \phi)\, \eta(\theta, \phi)\, \sin(M \phi)
+  \cos(M' \phi)\, \eta(\theta, \phi)\, \sin(M \phi),
 \end{equation}
-vanishes only if $\eta(\theta, \phi)$ is an even function in $\phi$.
+which vanishes only if $M = 0$ or if $\eta(\theta, \phi)$ is an even
+function in $\phi$.
 
 In practical applications, only a finite number of measured and
 physical moments can be considered.  In this case, we can rewrite
@@ -1254,21 +1263,21 @@ solving the linear equation system in
   = \rBrk[0]{\mat{I}^\text{acc}}^{-1}\, \vect{H}_\text{meas}.
 \end{equation}
 In the above equation, $\mat{I}^\text{acc}\in \mathbb{C}^{n \times n}$
-is a square matrix with a size~$n$ defined by the maximum~$L$ and
-$L'$~value, $L_\text{max}$, that we consider for the measured and
-physical moments.  The calculated values of~\vect{H} may therefore
-depend on the choice of~$L_\text{max}$.  On one hand,
-$L_\text{max}$~must be large enough to capture all relevant physics
-and acceptance effects.  On the other hand, choosing~$L_\text{max}$
-too large can result in many elements of~$\mat{I}^\text{acc}$
-approaching zero, which may lead to numerical instabilities in its
-inversion and to inflated uncertainty estimates for the physical
-moments, as~$\mat{I}^\text{acc}$ may develop small eigenvalues with
-increasing~$L_\text{max}$.  In case the detection efficiency is close
-to zero over wide ranges of the phase space, $\mat{I}^\text{acc}$~may
-even become singular.  In this case, certain moments may become
-immeasurable and one has to revert to the support-vector moments
-developed by R.~Jones~\cite{Jones:2023}.
+is a square matrix with size~$n$ defined by the maximum value
+$L_\text{max}$ of~$L$ and~$L'$, that we consider for the measured and
+physical moments.  The estimated values of the physical
+moments~\vect{H} may therefore depend on the choice of~$L_\text{max}$.
+On one hand, $L_\text{max}$~must be large enough to capture all
+relevant physics and acceptance effects in the measured moments.  On
+the other hand, choosing~$L_\text{max}$ too large can result in many
+elements of~$\mat{I}^\text{acc}$ approaching zero, which may lead to
+numerical instabilities in its inversion and to inflated uncertainty
+estimates for the physical moments, as~$\mat{I}^\text{acc}$ may
+develop small eigenvalues with increasing~$L_\text{max}$.  In case the
+detection efficiency is close to zero over wide ranges of the phase
+space, $\mat{I}^\text{acc}$~may even become singular.  In this case,
+certain moments may become immeasurable and one has to revert to the
+support-vector moments developed by R.~Jones~\cite{Jones:2023}.
 
 For a given~$L_\text{max}$, the estimates for the physical
 moments~\vect{H} and their uncertainties can be improved by
