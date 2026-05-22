@@ -155,20 +155,26 @@ It is important to note that although
 \cref{eq:diffraction_intensity_moments} and
 \cref{eq:diffraction_intensity} use the same basis functions, the two
 represent different decompositions.  In
-\cref{eq:diffraction_intensity}, the amplitudes are decomposed into
-spherical harmonics, \ie partial-wave amplitudes, whereas in
-\cref{eq:diffraction_intensity_moments} the intensity is decomposed.
-Whereas the former decomposition is based on a physics model of the
-reaction, the moment decomposition is purely mathematical.  An
-advantage of the moment decomposition is that it is unique, whereas
-the partial-wave decomposition may have mathematical as well as
-statistical ambiguities (see \eg\ \refCite{Chung:1997qd}).  Another
+\cref{eq:diffraction_intensity}, we decompose the total amplitude into
+spherical harmonics with the partial-wave amplitudes as coefficients,
+while in \cref{eq:diffraction_intensity_moments} we decompose the
+intensity distribution into spherical harmonics with the moments as
+coefficients.  Whereas the partial-wave decomposition is based on a
+physics model of the reaction, the moment decomposition is purely
+mathematical.  An advantage of the moment decomposition is that it is
+unique, whereas the partial-wave decomposition may have mathematical
+as well as statistical ambiguities (see \eg\
+\refsCite{Chung:1997qd,Guo:2025tqo,Glazier:2025emr}).  Another
 advantage of the moment decomposition is that the moments can be
 rather easily calculated from data, which will be discussed in
 \cref{sec:diffraction:moments_data}.  The downside of this approach is
 that the physics interpretation of the moments is difficult because
 they are only indirectly related to the partial-wave amplitudes.  This
 will be discussed in more detail in \cref{sec:diffraction:moments_pw}.
+Another disadvantage is that the moment decomposition does not
+guarantee that the intensity distribution is positive definite, which
+can lead to unphysical sets of moments that do not correspond to a
+partial-wave decomposition.
 
 
 \subsection{Relation between moments and partial-wave amplitudes}%
@@ -263,14 +269,14 @@ this is equivalent to \cref{eq:diffraction_moments_pw}.
 \subsection{Normalization of moments}%
 \label{sec:diffraction:moments_norm}
 
-A more practical normalization of the moments is obtained by the
+A practical normalization of the moments is obtained by applying the
 redefinition
 \begin{equation}
   H(L, M)
-  \to \sqrt{\frac{2 L + 1}{4 \pi}}\, H(L, M).
+  \to \sqrt{\frac{2 L + 1}{4 \pi}}\, H(L, M)
 \end{equation}
-Applying the above,
-\cref{eq:diffraction_intensity_moments,eq:diffraction_moments} become
+to \cref{eq:diffraction_intensity_moments,eq:diffraction_moments},
+yielding
 \begin{equation}
   \label{eq:diffraction_intensity_moments_norm}
   \intensity(\Omega)
@@ -287,12 +293,13 @@ $D$-functions in \cref{eq:spherical_harm_wigner_d},
 \cref{eq:diffraction_intensity_moments_norm,eq:diffraction_moments_norm}
 become identical to Eqs.~(6) and~(9) in \refCite{Chung:1997qd}.
 
-This normalization gives a direct interpretation to the lowest moment
-$H(0, 0)$.  According to \cref{eq:diffraction_intensity},
-$\intensity(\Omega)$ is the number density distribution of produced
-events.  Consequently, integrating $\intensity(\Omega)$ over the full
-solid angle $4 \pi$ gives the total number~$N$ of events produced in
-the considered $\omega$~and $t$~ranges:
+The normalization in \cref{eq:diffraction_moments_norm} gives a direct
+interpretation to the lowest moment $H(0, 0)$.  According to
+\cref{eq:diffraction_intensity}, $\intensity(\Omega)$ is the number
+density distribution of produced events.  Consequently, integrating
+$\intensity(\Omega)$ over the full solid angle $4 \pi$ gives the total
+number~$N$ of events produced in the considered $\omega$~and
+$t$~ranges:
 \begin{align}
   \label{eq:diffraction_intensity_norm}
   N
@@ -712,33 +719,46 @@ equivalent to \cref{eq:diffraction_moment_00_pw}.
 \label{sec:diffraction:moments_data_no_acc}
 
 Using \cref{eq:diffraction_moments_real}, we can calculate the
-real-valued moments $H(L, M)$ with $M \geq 0$ from an intensity
+real-valued moments $H(L, M)$ with $M \geq 0$ from a given intensity
 distribution~$\intensity(\Omega)$.  The moments with $M < 0$ can be
-calculated from the moments with $M \geq 0$ using
+calculated from those with $M \geq 0$ using
 \cref{eq:diffraction_moment_sym_2}.  Assuming an ideal detector with
 perfect acceptance, the events will follow the distribution
-$\intensity(\Omega)$.  For a data sample with $N$~events, the best
-estimates $\hat{H}(L, M)$ for the moments are hence given by replacing
-the integral over $\intensity(\Omega)$ in
-\cref{eq:diffraction_moments_real} by a sum over the events,
-\ie
+$\intensity(\Omega)$.  A data sample with $N$~events is represented by
 \begin{equation}
-  \label{eq:diffraction_moments_estimate}
-  \hat{H}(L, M)
-  = \sum_{i = 1}^N \sqrt{\frac{4 \pi}{2 L + 1}}\, y_L^M(\theta_i)\, \cos(M\, \phi_i)
-  \equiv \sum_{i = 1}^N f_{L M}(\Omega_i),
+  \label{eq:diffraction_intensity_data_sample}
+  \intensity(\Omega)
+  = \sum_{i = 1}^N \delta(\theta - \theta_i)\, \delta(\phi - \phi_i),
 \end{equation}
-where~$\theta_i$ and~$\phi_i$ are the angles for event~$i$.  Here, we
-have omitted the $4 \pi / N$ factor that one would normally write when
-estimating an integral over the surface of the unit sphere.  In the
-literature, this is referred to as \emph{unnormalized
-moments}\footnote{This is somewhat of a misnomer because also the
-unnormalized moments have a well-defined normalization.  However, the
-normalization is not absolute and hence these moments depend on the
-number of events.  By dividing all unnormalized moments by~$N$, we
-obtain the \emph{normalized moments}, which are defined by
-$H_\text{norm}(0, 0) = 1$.} and with the chosen normalization (see
-\cref{sec:diffraction:moments_norm}) it leads to
+where~$\theta_i$ and~$\phi_i$ are the measured angles for event~$i$.
+Inserting this into \cref{eq:diffraction_moments_real} yields the best
+estimates $\hat{H}(L, M)$ for the moments
+\ie
+\begin{align}
+  \hat{H}(L, M)
+  ={}& \sum_{i = 1}^N \sqrt{\frac{4 \pi}{2 L + 1}}\, \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \delta(\theta - \theta_i)\, \delta(\phi - \phi_i)\, y_L^M(\theta)\, \cos(M\, \phi) \nonumber
+  \\
+  \label{eq:diffraction_moments_estimate}
+  ={}& \sum_{i = 1}^N \sqrt{\frac{4 \pi}{2 L + 1}}\, y_L^M(\theta_i)\, \cos(M\, \phi_i)
+  = \sum_{i = 1}^N f_{L M}(\Omega_i),
+\end{align}
+Here, we have introduced the basis functions
+\begin{equation}
+  \label{eq:diffraction_basis_function}
+  f_{L M}(\Omega_i)
+  \equiv \sqrt{\frac{4 \pi}{2 L + 1}}\, y_L^M(\theta_i)\, \cos(M\, \phi_i)
+\end{equation}
+to simplify the notation.  In the literature, the moments in
+\cref{eq:diffraction_moments_estimate} are referred to as
+\emph{unnormalized moments}.\footnote{This is somewhat of a misnomer
+because also the unnormalized moments have a well-defined
+normalization.  However, this normalization depends on the number of
+events.  By dividing all unnormalized moments by~$N$, we obtain the
+\emph{normalized moments}, which are defined by $H_\text{norm}(0, 0) =
+1$.}  Since \cref{eq:diffraction_moments_estimate} uses the
+normalization introduced in \cref{sec:diffraction:moments_norm}, we
+obtain
 \begin{equation}
   \label{eq:diffraction_norm_00}
   H(0, 0)
@@ -755,22 +775,23 @@ This means that unnormalized moments are expressed in units of events.
 In practice, events are often weighted to statistically subtract
 backgrounds.  To take these weights into account, we extend
 \cref{eq:diffraction_moments_estimate}:\footnote{In a one-dimensional
-side-band-subtraction scheme,
-\cref{eq:diffraction_moments_estimate_weighted} can be rewritten as
+side-band-subtraction scheme with a signal region (SR) and side bands
+(SB), \cref{eq:diffraction_moments_estimate_weighted} can be rewritten
+as
 \begin{equation}
   \hat{H}(L, M)
-  = w_\text{center} \sum_{i = 1}^{N_\text{center}} f_{L M}(\Omega_i)
-  + w_\text{side}   \sum_{i = 1}^{N_\text{side}}   f_{L M}(\Omega_i)
-  = w_\text{center}\, \hat{H}_\text{center}(L, M)
-  + w_\text{side}\,   \hat{H}_\text{side}(L, M).
+  = w_\text{SR} \sum_{i = 1}^{N_\text{SR}} f_{L M}(\Omega_i)
+  + w_\text{SB} \sum_{i = 1}^{N_\text{SB}} f_{L M}(\Omega_i)
+  = w_\text{SR}\, \hat{H}_\text{SR}(L, M)
+  + w_\text{SB}\, \hat{H}_\text{SB}(L, M).
 \end{equation}
 This means the background-subtracted moment can be expressed as the
-weighted sum of the moment $\hat{H}_\text{center}(L, M)$ of the
-$N_\text{center}$~events in the signal band, which contains signal and
-background, and the moment $\hat{H}_\text{side}(L, M)$ of the
-$N_\text{side}$~events in the side bands, which contain only
-background.  Here, $w_\text{center}$~and~$w_\text{side}$ are the
-weights of the respective bands.}
+weighted sum of the moment $\hat{H}_\text{SR}(L, M)$ of the
+$N_\text{SR}$~events in the signal region, which contains signal and
+background, and the moment $\hat{H}_\text{SB}(L, M)$ of the
+$N_\text{SB}$~events in the side bands, which contain only background.
+Here, $w_\text{SR}$~and~$w_\text{SB}$ are the weights of the
+respective regions.}
 \begin{equation}
   \label{eq:diffraction_moments_estimate_weighted}
   \hat{H}(L, M)
@@ -787,7 +808,7 @@ with $N_\text{sig}$~being the number of signal events, \ie the number
 of events after background subtraction.  Note that for unweighted
 events, $w_i = 1~ \forall i$ and hence $\hat{H}(0, 0) = N$.
 
-The covariances of the $\hat{H}(L, M)$ is
+The covariances of the $\hat{H}(L, M)$ are given by
 \begin{align}
   \cov[1]{\hat{H}(L, M), \hat{H}(L', M')}
   ={}& \cov[4]{\sum_{i = 1}^N w_i\, f_{L M}(\Omega_i), \sum_{j = 1}^N w_j\, f_{L' M'}(\Omega_j)} \nonumber
