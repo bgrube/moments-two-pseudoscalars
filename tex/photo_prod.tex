@@ -180,13 +180,14 @@ that
 \end{equation}
 because
 \begin{equation}
+  \label{eq:photoprod_cos_sin_Phi_integrals}
   \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \cos(2 \Phi)
   = 0
   \quad\text{and}\quad
   \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \sin(2 \Phi)
   = 0.
 \end{equation}
-This means that $\mathcal{I}_0(\Omega; w, t)$ corresponds---up to a
+This means that $\intensity_0(\Omega; w, t)$ corresponds---up to a
 factor of $2 \pi$---to the unpolarized intensity distribution and is
 equivalent to the intensity for the diffractive case in
 \cref{eq:diffraction_intensity}.  The other two components
@@ -322,7 +323,6 @@ From the symmetry property of the spherical harmonics in
 \cref{eq:spherical_harm_sym} and the definition of the moment operator in
 \cref{eq:photoprod_moment_operator}, we get
 \begin{align}
-  \label{eq:photoprod_moments_sym_1}
   H_i^*(L, M)
   ={}& (-1)^M\, \frac{1}{\pi}\, \sqrt{\frac{4 \pi}{2 L + 1}}
   \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
@@ -332,9 +332,19 @@ From the symmetry property of the spherical harmonics in
     \sin(2 \Phi) / P_\gamma & for $i = 2$
   \end{cases*}
   \\
+  \label{eq:photoprod_moments_sym_1}
   ={}& (-1)^M\, H_i(L, {-M}),
 \end{align}
-which is analogous to \cref{eq:diffraction_moment_sym_1}.
+which is analogous to \cref{eq:diffraction_moment_sym_1}.  In
+particular, for $M = 0$ we obtain the equivalent of
+\cref{eq:diffraction_HL0_real}:
+\begin{equation}
+  \label{eq:photoprod_HiL0_real}
+  H_i^*(L, 0)
+  = H_i(L, 0),
+  ~\text{\ie}\quad
+  H_i(L, 0) \in \mathbb{R}.
+\end{equation}
 
 Since the formulas for the intensity components in
 \cref{eq:photoprod_intensity_moments_norm_unpol,eq:photoprod_intensity_moments_norm_pol}
@@ -354,9 +364,8 @@ required to calculate them, \ie
   ={}& -\sum_{L = 0}^\infty \sqrt{\frac{2 L + 1}{4 \pi}} \sum_{M = 0}^{L} (2 - \delta_{M 0})\, \Re{H_{1, 2}(L, M)\, Y_L^M(\Omega)}.
 \end{align}
 
-Parity conservation and the assumption that $X$~decays into two
-daughter particles with identical parity lead to the following
-relations for the spin-density matrix components in
+Parity conservation leads to the following relations for the
+spin-density matrix components in
 \crefrange{eq:photoprod_rho_0}{eq:photoprod_rho_2}:\footnote{See
 Eq.~(A15) in \refCite{Mathieu:2019fts}.}
 \begin{equation}
@@ -454,8 +463,9 @@ that since $\sin(M\, \phi) = 0$ for $M = 0$,
 \begin{equation}
   \label{eq:photoprod_moment_2_M0}
   H_2(L, 0) = 0
-  \quad\forall\; L.
+  \quad\forall\; L,
 \end{equation}
+which is equivalent to \cref{eq:photoprod_HiL0_real,eq:photoprodP_moments_real_imag}.
 
 Analogous to \cref{eq:diffraction_intensity_moments_real} for the
 diffractive case, we can rewrite
@@ -484,10 +494,10 @@ taking into account
 \end{align}
 Note that \cref{eq:photoprod_intensity_2_moments_imag} is identical to
 the corresponding expression in Eq.~(A17) in
-\refCite{Mathieu:2019fts}, if one considers that $H_2(L, 0) = 0$
-(including the corresponding $M = 0$ terms into the sum hence leaves
-its value unchanged) and that $\Im{H_2(L, M)} = -\imag H_2(L, M)$
-because $H_2(L, M)$ is purely imaginary (see
+\refCite{Mathieu:2019fts}, because $H_2(L, 0) = 0$---thus including
+the corresponding $M = 0$ terms into the sum leaves its value
+unchanged---and because $\Im{H_2(L, M)} = -\imag H_2(L, M)$, since
+$H_2(L, M)$ is purely imaginary (see
 \cref{eq:photoprod_moment_2_imag}).  Compared to
 \refCite{Mathieu:2019fts}, our formulation is more symmetrical \wrt
 \cref{eq:photoprod_intensity_0_moments_real,eq:photoprod_intensity_1_moments_real}.
@@ -498,7 +508,16 @@ imaginary, it is clear from
 that the $\intensity_i(\Omega)$ are all real-valued, as expected.
 Also note that $\intensity_{0, 1}(\Omega)$ are even functions
 in~$\phi$, whereas $\intensity_2(\Omega)$ is an odd function
-in~$\phi$.
+in~$\phi$.  In addition, $\intensity_1(\Omega)$ is multiplied by a
+$\Phi$-even term in \cref{eq:photoprod_intensity_sum}, whereas
+$\intensity_2(\Omega)$ is multiplied by a $\Phi$-odd term.  This means
+that each of the two polarized terms in
+\cref{eq:photoprod_intensity_sum} has identical symmetry properties
+in~$\phi$ and~$\Phi$, \ie the first polarized term is even in~$\phi$
+and~$\Phi$, while the second polarized term is odd in~$\phi$
+and~$\Phi$.  Note that when marginalizing the intensity in
+\cref{eq:photoprod_intensity_sum} over~$\Phi$, the resulting
+distribution must be even in~$\phi$.
 
 
 \subsection{Reflectivity basis}%
@@ -675,6 +694,8 @@ multiplied by~\refl.  Similarly, each moment is an incoherent sum
 over~$k$, \ie the moments do not separate spin-flip and spin-non-flip
 amplitudes.
 
+\todo{Add reference to Jiawei's paper Eq. (18) and show that $H_{0,1}$ are real and $H_2$ is purely imaginary.}
+
 From
 \cref{eq:photoprod_moment_0_real,eq:photoprod_moment_0_pw_refl,eq:photoprod_moment_1_pw_refl,eq:photoprod_moment_2_pw_refl}
 it follows that in particular
@@ -802,27 +823,31 @@ orthogonal functions in the $(\Omega, \Phi)$ angular space, \ie
   \end{cases},
 \end{equation}
 that we already used to define the physical moments in
-\cref{sec:photoprod:moment}.  Applying the moment operator in
+\cref{sec:photoprod:moment}.  Applying the moment operators defined in
 \cref{eq:photoprod_moment_operator}, we get three sets of measured
-moments:
+moments that are given by
 \begin{equation}
   \label{eq:photoprod_moments_meas}
   H_i^\text{meas}(L, M)
-  = \hat{\mathcal{H}}_i(L, M)\, \intensity_\text{meas}(\Omega, \Phi).
+  = \hat{\mathcal{H}}_i(L, M)\, \intensity_\text{meas}(\Omega, \Phi)
+  \quad\text{with}\quad
+  i = \set{0, 1, 2}.
 \end{equation}
 This is equivalent to
 \cref{eq:photoprod_moments}
 and the equation for $H_0^\text{meas}(L, M)$ is equivalent to
 \cref{eq:diffraction_moments_meas} for the diffractive case.  Note
-that \cref{eq:photoprod_moments_sym_1} still holds for the measured
-moments, because it is related only to the symmetry properties of the
-spherical harmonics in \cref{eq:spherical_harm_sym}.  This means that
-we have to calculate the measured moments only for $M \geq 0$ (see
-also \cref{fn:real_valued_spherical_harmonics}).  In contrast,
+that \cref{eq:photoprod_moments_sym_1,eq:photoprod_HiL0_real} still
+hold for the measured moments, because they are related only to the
+symmetry properties of the spherical harmonics in
+\cref{eq:spherical_harm_sym}.  This means that $H_i^\text{meas}(L, 0)
+\in \mathbb{R}$ and that we have to calculate the measured moments
+only for $M \geq 0$ (see also
+\cref{fn:real_valued_spherical_harmonics}).  In contrast,
 \cref{eq:photoprodP_moments_real_imag} does not hold for the measured
 moments, because of arguments analogous to the ones given below
-\cref{eq:diffraction_moments_meas}, \ie all measured moments are in
-general complex-valued.
+\cref{eq:diffraction_moments_meas}, \ie for $M \neq 0$ all measured
+moments are in general complex-valued.
 
 With the above moments, the intensity can be written as a sum of three
 measured intensities, \ie\footnote{We use the same sign convention for
@@ -843,7 +868,7 @@ with
 \end{equation}
 The first equation is equivalent to
 \cref{eq:diffraction_intensity_moments_meas}.  Note that
-$\intensity_0^\text{meas}$ is actually independent of~$\Phi$.
+$\intensity_0^\text{meas}$ is independent of~$\Phi$.
 
 To relate the measured to the physical moments, we insert
 \cref{eq:photoprod_intensity_meas} and the moment decomposition of the
@@ -884,7 +909,13 @@ into \cref{eq:photoprod_moments_meas}:
   ={}& \sum_{j = 0}^2 \sum_{L' = 0}^\infty \sum_{M' = 0}^{L'}
   I^\text{acc}_{0 j\, L M\, L' M'}\, H_j(L', M').
 \end{align}
-This is equivalent to \cref{eq:diffraction_moments_meas2}.  Similarly,
+To ease notation, we defined the basis functions $f_{i, L'
+M'}^\text{phys}(\Omega, \Phi)$ for the physical moments and $f_{0, L
+M}^\text{meas}(\Omega, \Phi)$ for the measured moments.  We also
+introduced the acceptance integrals $I^\text{acc}_{0 j\, L M\, L'
+M'}$, equivalent to \cref{eq:diffraction_moments_meas2}.  We complete
+the sets of basis functions and acceptance integrals by writing out
+the equations for $H_{1, 2}^\text{meas}(L, M)$, \ie
 \begin{align}
   H_1^\text{meas}(L, M)
   ={}& \frac{1}{\pi P_\gamma}\, \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
@@ -1009,7 +1040,7 @@ function, \ie
     P_\gamma\, \cos(M\, \phi)\, \cos(2 \Phi) \\
     \imag\, P_\gamma\, \sin(M\, \phi)\, \sin(2 \Phi)
   \end{pmatrix}
-  \intertext{and}
+  \intertext{for the physical moments and}
   \label{eq:photoprod_meas_basis_fcn}
   \rBrk[0]{\vect{f}^\text{meas}}_{L M}(\Omega, \Phi)
   ={}& \begin{pmatrix}
@@ -1022,12 +1053,12 @@ function, \ie
     1 / 2 \\
     \cos(2 \Phi) / P_\gamma \\
     \sin(2 \Phi) / P_\gamma
-  \end{pmatrix},
+  \end{pmatrix}
 \end{align}
-as defined in
-\Crefrange{eq:photoprod_moment_0_meas2}{eq:photoprod_moment_2_meas2}.
-Consequently, the acceptance integral matrix in
-\cref{eq:photoprod_moments_meas_matrix} has the form
+for the measured moments, as defined in
+\crefrange{eq:photoprod_moment_0_meas2}{eq:photoprod_moment_2_meas2}.
+Using these definitions, we can write the acceptance integral matrix
+in \cref{eq:photoprod_moments_meas_matrix} in a more compact way:
 \begin{equation}
   \label{eq:photoprod_integral_matrix}
   \rBrk[0]{\mat{I}^\text{acc}}_{i j, L M\, L' M'}
@@ -1037,10 +1068,10 @@ Consequently, the acceptance integral matrix in
   f_{j, L' M'}^\text{phys}(\Omega, \Phi).
 \end{equation}
 Note that in general, the elements of~$\mat{I}^\text{acc}$ are
-complex-valued.  Inserting \cref{eq:small_y_def} into
-\cref{eq:photoprod_phys_basis_fcn,eq:photoprod_meas_basis_fcn} and then into
-\cref{eq:photoprod_integral_matrix}, we get equations analogous to
-\cref{eq:diffraction_integral_matrix_detail}:
+complex-valued.  We see this by inserting \cref{eq:small_y_def} into
+\cref{eq:photoprod_phys_basis_fcn,eq:photoprod_meas_basis_fcn} and
+then into \cref{eq:photoprod_integral_matrix}. Doing so we obtain
+equations analogous to \cref{eq:diffraction_integral_matrix_detail}:
 \begin{align}
   \label{eq:photoprod_integral_matrix_detail_0}
   \rBrk[0]{\mat{I}^\text{acc}}_{i 0, L M\, L' M'}
@@ -1049,13 +1080,12 @@ complex-valued.  Inserting \cref{eq:small_y_def} into
     \frac{1}{\pi}\, \sqrt{\dfrac{2 L' + 1}{2 L + 1}}\, (2 - \delta_{M' 0})
     \int_{-1}^{+1}\!\!\! \dif{\cos \theta}\,
     \dUnderbrace{y_L^M(\theta)\, y_{L'}^{M'}(\theta)}{\in \mathbb{R}}
-    \\
-    \times
     \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \begin{cases}
       1 / 2 & \text{for $i = 0$}, \\
       \cos(2 \Phi) / P_\gamma & \text{for $i = 1$}, \\
       \sin(2 \Phi) / P_\gamma & \text{for $i = 2$}
     \end{cases}
+    \\
     \times
     \int_{-\pi}^{+\pi}\!\!\! \dif{\phi}\,
     \sBrk[2]{\cos(M \phi) - \imag \sin(M \phi)}\, \eta(\theta, \phi, \Phi)\, \cos(M' \phi)
@@ -1067,14 +1097,13 @@ complex-valued.  Inserting \cref{eq:small_y_def} into
   \begin{multlined}[t]
     \frac{P_\gamma}{\pi}\, \sqrt{\dfrac{2 L' + 1}{2 L + 1}}\, (2 - \delta_{M' 0})
     \int_{-1}^{+1}\!\!\! \dif{\cos \theta}\,
-    y_L^M(\theta)\, y_{L'}^{M'}(\theta
-    \\
-    \times
+    y_L^M(\theta)\, y_{L'}^{M'}(\theta)
     \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \cos(2 \Phi)\, \begin{cases}
       1 / 2 & \text{for $i = 0$}, \\
       \cos(2 \Phi) / P_\gamma & \text{for $i = 1$}, \\
       \sin(2 \Phi) / P_\gamma & \text{for $i = 2$}
     \end{cases}
+    \\
     \times
     \int_{-\pi}^{+\pi}\!\!\! \dif{\phi}\,
     \sBrk[2]{\cos(M \phi) - \imag \sin(M \phi)}\, \eta(\theta, \phi, \Phi)\, \cos(M' \phi)
@@ -1087,22 +1116,21 @@ complex-valued.  Inserting \cref{eq:small_y_def} into
     \frac{P_\gamma}{\pi}\, \sqrt{\dfrac{2 L' + 1}{2 L + 1}}\, (2 - \delta_{M' 0})
     \int_{-1}^{+1}\!\!\! \dif{\cos \theta}\,
     y_L^M(\theta)\, y_{L'}^{M'}(\theta)
-    \\
-    \times
     \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \sin(2 \Phi)\, \begin{cases}
       1 / 2 & \text{for $i = 0$}, \\
       \cos(2 \Phi) / P_\gamma & \text{for $i = 1$}, \\
       \sin(2 \Phi) / P_\gamma & \text{for $i = 2$}
     \end{cases}
+    \\
     \times
     \int_{-\pi}^{+\pi}\!\!\! \dif{\phi}\,
     \sBrk[2]{\imag \cos(M \phi) + \sin(M \phi)}\, \eta(\theta, \phi, \Phi)\, \sin(M' \phi).
   \end{multlined}
 \end{align}
 As in the diffractive case, the imaginary parts of
-$\rBrk[0]{\mat{I}^\text{acc}}_{i j, L M\, L' M'}$ vanish only if
-$\eta(\theta, \phi, \Phi)$ is an even function in~$\phi$.  Using
-similar arguments as in
+$\rBrk[0]{\mat{I}^\text{acc}}_{i j, L M\, L' M'}$ vanish only if $M =
+0$ or if $\eta(\theta, \phi, \Phi)$ is an even function in~$\phi$.
+Using similar arguments as in
 \cref{fn:diffraction_integral_matrix_perfect_det}, one can show that
 for a perfect detector with $\eta(\Omega, \Phi) = 1$,
 $\mat{I}^\text{acc}$ becomes a unit matrix, \ie the basis functions
@@ -1125,9 +1153,10 @@ to
   f_{j, L' M'}^\text{phys}(\Omega_k, \Phi_k).
 \end{equation}
 This is equivalent to
-\cref{eq:diffraction_integral_matrix_mc_weighted}.  Note that
-$f^\text{phys}_{2, L 0}(\Omega, \Phi) = 0$, which is equivalent to
-\cref{eq:photoprod_moment_2_M0}.  Hence,
+\cref{eq:diffraction_integral_matrix_mc_weighted}.
+
+Note that $f^\text{phys}_{2, L 0}(\Omega, \Phi) = 0$, which is
+equivalent to \cref{eq:photoprod_moment_2_M0}.  Hence,
 $\rBrk[0]{\mat{I}^\text{acc}}_{i j, L M\, L' M'}$ is singular.  To
 restore the invertibility of the acceptance integral matrix so that we
 can apply \cref{eq:diffraction_phys_moments}, the rows and columns
