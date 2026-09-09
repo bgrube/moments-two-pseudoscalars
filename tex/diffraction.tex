@@ -119,7 +119,7 @@ completeness relation\footnote{See Eq.~(1) in Sec.~5.6.1 of
   \label{eq:spherical_harm_complete}
   \sum_{\ell m}^\infty Y_\ell^m(\Omega)\, Y_\ell^{m *}(\Omega')
   = \delta(\phi' - \phi)\, \delta(\theta' - \theta)
-  = \delta^{(2)}(|\Omega' - \Omega)
+  = \delta^{(2)}(\Omega' - \Omega)
 \end{equation}
 and the orthonormality relation\footnote{%
 Throughout the text, we use
@@ -145,8 +145,9 @@ also referred to as Laplace series~\cite{MathWorld:LaplaceSeries}.}
   = \sum_{L M}^\infty H(L, M)\, Y_L^M(\Omega),
 \end{equation}
 with the moments\footnote{Note that in
+\cref{eq:diffraction_moments_norm} in
 \cref{sec:diffraction:moments_norm}, we will introduce a different
-normalization for $H(L, M)$ (see \cref{eq:diffraction_moments_norm}).}
+normalization for $H(L, M)$.}
 \begin{equation}
   \label{eq:diffraction_moments}
   H(L, M)
@@ -1403,7 +1404,7 @@ uncertainty propagation is complicated by the fact that, in general,
 the measured moments $\hat{\vect{H}}_\text{meas}$~as well as the
 (pseudo-)inverse of the acceptance
 matrix---$\rBrk[0]{\mat{I}^\text{acc}}^{-1}$ and
-$\rBrk[0]{\mat{I}^\text{acc}}^\dagger$, respectively--are
+$\rBrk[0]{\mat{I}^\text{acc}}^\dagger$, respectively---are
 complex-valued.  The most convenient way to formulate uncertainty
 propagation for complex-valued quantities is to use Wirtinger
 calculus\footnote{Sometimes this is also referred to as
@@ -1606,9 +1607,9 @@ where
     \dpd{H_n}{\vect{H}_\text{meas}}
   \end{pmatrix}
   = \begin{pmatrix}
-    \dpd{H_1}{H_{\text{meas}, 1}} & \ldots & \dpd{H_1}{H_{\text{meas}, m}} \\
+    \dpd{H_1}{H_{\text{meas}, 1}} & \cdots & \dpd{H_1}{H_{\text{meas}, m}} \\
     \vdots & & \vdots \\
-    \dpd{H_n}{H_{\text{meas}, 1}} & \ldots & \dpd{H_n}{H_{\text{meas}, m}}
+    \dpd{H_n}{H_{\text{meas}, 1}} & \cdots & \dpd{H_n}{H_{\text{meas}, m}}
   \end{pmatrix}
   \in \mathbb{C}^{n \times m}
   \end{equation}
@@ -1626,7 +1627,7 @@ The advantage of Wirtinger calculus is that~$\mat{J}$
 and~$\tilde{\mat{J}}$ are easily calculable using the same rules as
 for real-valued expressions if one considers
 \cref{eq:diffraction_phys_moments} as a function of two independent
-variables, ~$\vect{H}_\text{meas}$ and~$\vect{H}_\text{meas}^*$.
+variables, $\vect{H}_\text{meas}$ and~$\vect{H}_\text{meas}^*$.
 Hence,
 \begin{equation}
   \label{eq:J_Hermitian_pseudo_moments}

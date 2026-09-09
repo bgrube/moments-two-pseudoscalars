@@ -102,7 +102,7 @@ polarization:\footnote{See Eq.~(19) in \refCite{Schilling:1969um}.}
 \begin{equation}
   \vec{P}_\gamma(\Phi)
   = \begin{cases*}
-    P_\gamma\, (0, 0, \lambda)^T                & for circularly polarized photons with $\lambda = \pm 1$, \\
+    P_\gamma\, (0, 0, \lambda)^T                  & for circularly polarized photons with $\lambda = \pm 1$, \\
     -P_\gamma\, (\cos(2 \Phi), \sin(2 \Phi), 0)^T & for linearly polarized photons with polarization angle~$\Phi$.
   \end{cases*}
 \end{equation}
@@ -212,56 +212,33 @@ in good approximation independent of~$w$ and~$t$.  To simplify
 notation we hence omit the~$w$ and $t$~dependencies in all formulas
 below, \ie the given formulas are valid in a given $(w, t)$ cell.
 
-Analogously to the diffractive case in
-\cref{eq:diffraction_intensity_moments}, we decompose the intensity in
-\cref{eq:photoprod_intensity_sum} into spherical harmonics to obtain
-the moments.  Due to the orthogonality of the $\intensity_i$ terms in
-$\Phi$~space, we can decompose each intensity component
-separately:\footnote{See Eq.~(A8) in \refCite{Mathieu:2019fts}.}
-\begin{align}
-  \label{eq:photoprod_intensity_moments_norm_unpol}
-  \intensity_0(\Omega)
-  ={}& \sum_{L M}^\infty \sqrt{\frac{2 L + 1}{4 \pi}}\, H_0(L, M)\, Y_L^M(\Omega)
-  \\
-  \label{eq:photoprod_intensity_moments_norm_pol}
-  \intensity_{1, 2}(\Omega)
-  ={}& -\sum_{L M}^\infty \sqrt{\frac{2 L + 1}{4 \pi}}\, H_{1, 2}(L, M)\, Y_L^M(\Omega).
-\end{align}
-Here, we have used the same normalization as in
-\cref{sec:diffraction:moments_norm}.
-\Cref{eq:photoprod_intensity_moments_norm_unpol} is equivalent to
-\cref{eq:diffraction_intensity_moments_norm}.  The minus sign in
-\cref{eq:photoprod_intensity_moments_norm_pol} is introduced in order
-to compensate that the respective intensity components contribute
-negatively to the intensity distribution in
-\cref{eq:photoprod_intensity_sum}.\footnote{\label{fn:photoprod_intensity_sign}The
-minus sign also ensures that $H_1(0, 0) \geq 0$ if the wave set
-contains only positive-reflectivity waves with $m \geq 0$ (see
-\cref{sec:photoprod:reflectivity}, in particular
-\cref{eq:photoprod_H_1_0_0_refl_2}, and Appendix~D in
-\refCite{Mathieu:2019fts}).}
-
-We obtain the corresponding moments from the intensity distribution by
-applying the moment operator
+Analogously to the diffractive case, we decompose the intensity in
+\cref{eq:photoprod_intensity_sum} into spherical harmonics by
+extending the normalized moment operator in
+\cref{eq:diffraction_moment_operator_norm} such that it also
+decomposes the $\Phi$~dependence of the intensity into the three
+orthogonal components:
 \begin{equation}
   \label{eq:photoprod_moment_operator}
   \hat{\mathcal{H}}_i(L, M)
-  = \frac{1}{\pi}\, \sqrt{\frac{4 \pi}{2 L + 1}}
-  \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  = \sqrt{\frac{4 \pi}{2 L + 1}}
+  \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{\pi}
+  \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
   Y_L^{M *}(\Omega) \times \begin{cases*}
     1 / 2                   & for $i = 0$, \\
     \cos(2 \Phi) / P_\gamma & for $i = 1$, \\
-    \sin(2 \Phi) / P_\gamma & for $i = 2$,
+    \sin(2 \Phi) / P_\gamma & for $i = 2$.
   \end{cases*}
 \end{equation}
-\ie
+We obtain the moments by applying the above moment operators to the
+intensity function in \cref{eq:photoprod_intensity_sum}, \ie
 \begin{equation}
   \label{eq:photoprod_moments}
   H_i(L, M)
   = \hat{\mathcal{H}}_i(L, M)\, \intensity(\Omega, \Phi).
 \end{equation}
-Inserting
-\cref{eq:photoprod_intensity_sum,eq:photoprod_orthogonality_phi} gives
+Using \cref{eq:photoprod_orthogonality_phi} then gives
 \begin{align}
   \label{eq:photoprod_moments_H0}
   H_0(L, M)
@@ -273,10 +250,37 @@ Inserting
   ={}& -\sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
   \intensity_{1, 2}(\Omega)\, Y_L^{M *}(\Omega).
 \end{align}
-Here, $H_0(L, M)$ is equivalent to \cref{eq:diffraction_moments_norm}
-for the diffractive case.\footnote{The $1 / (2 \pi)$ factor comes from
-\cref{eq:photoprod_unpolarized_intensity}.}  The two polarized moments
-$H_{1, 2}(L, M)$ represent orthogonal angular distributions in~$\Phi$.
+Since the $\intensity_i$~terms are modulated by orthogonal functions
+in $\Phi$~space, each intensity component decomposes separately into
+spherical harmonics.  Note that $H_0(L, M)$ in
+\cref{eq:photoprod_moments_H0} is equivalent to
+\cref{eq:diffraction_moments_norm} for the diffractive case, while the
+two polarized moments $H_{1, 2}(L, M)$ represent orthogonal angular
+modulations in~$\Phi$.
+
+Using the completeness of the spherical harmonics in
+\cref{eq:spherical_harm_complete}, we can invert
+\cref{eq:photoprod_moments_H0,eq:photoprod_moments_H12}:\footnote{See
+Eq.~(A8) in \refCite{Mathieu:2019fts}.}
+\begin{align}
+  \label{eq:photoprod_intensity_moments_unpol}
+  \intensity_0(\Omega)
+  ={}& \sum_{L M}^\infty \sqrt{\frac{2 L + 1}{4 \pi}}\, H_0(L, M)\, Y_L^M(\Omega)
+  \\
+  \label{eq:photoprod_intensity_moments_pol}
+  \intensity_{1, 2}(\Omega)
+  ={}& -\sum_{L M}^\infty \sqrt{\frac{2 L + 1}{4 \pi}}\, H_{1, 2}(L, M)\, Y_L^M(\Omega).
+\end{align}
+\Cref{eq:photoprod_intensity_moments_unpol} is equivalent to
+\cref{eq:diffraction_intensity_moments_norm}.  Note how the minus sign
+in \cref{eq:photoprod_intensity_moments_pol} compensates the sign of
+the respective intensity component in
+\cref{eq:photoprod_intensity_sum}.\footnote{\label{fn:photoprod_intensity_sign}The
+minus sign also ensures that $H_1(0, 0) \geq 0$ if the wave set
+contains only positive-reflectivity waves with $m \geq 0$ (see
+\cref{sec:photoprod:reflectivity}, in particular
+\cref{eq:photoprod_H_1_0_0_refl_2}, and Appendix~D in
+\refCite{Mathieu:2019fts}).}
 
 
 \subsection{Relation between moments and partial-wave amplitudes}%
@@ -288,7 +292,7 @@ combinations of the elements of the respective components of the
 spin-density matrix of~$X$.  We see this by inserting
 \cref{eq:spherical_harm_prod} into
 \cref{eq:photoprod_intensity_components} and comparing with
-\cref{eq:photoprod_intensity_moments_norm_unpol,eq:photoprod_intensity_moments_norm_pol},
+\cref{eq:photoprod_intensity_moments_unpol,eq:photoprod_intensity_moments_pol},
 \ie\footnote{See Eq.~(A9) in \refCite{Mathieu:2019fts}.}
 \begin{align}
   \label{eq:photoprod_moment_unpol_pw}
@@ -312,6 +316,9 @@ quantum-number combinations, for which $\ell' + L + \ell =
 partial-wave amplitudes vanish for $\ell, \ell' > \ell_\text{max}$ the
 moments~$H_i(L, M)$ will vanish $L > 2 \ell_\text{max}$.
 
+\todo{Add formula to calculate the number of real-valued moment parameters and the number of real-valued amplitude parameters.}
+
+
 
 \subsection{Symmetry properties of moments}%
 \label{sec:photoprod:moments_sym}
@@ -324,8 +331,10 @@ From the symmetry property of the spherical harmonics in
 \cref{eq:photoprod_moment_operator}, we get
 \begin{align}
   H_i^*(L, M)
-  ={}& (-1)^M\, \frac{1}{\pi}\, \sqrt{\frac{4 \pi}{2 L + 1}}
-  \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  ={}& (-1)^M\, \sqrt{\frac{4 \pi}{2 L + 1}}
+  \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{\pi}
+  \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
   \intensity(\Omega, \Phi)\, Y_L^{(-M) *}(\Omega) \times \begin{cases*}
     1 / 2                   & for $i = 0$, \\
     \cos(2 \Phi) / P_\gamma & for $i = 1$, \\
@@ -347,10 +356,10 @@ particular, for $M = 0$ we obtain the equivalent of
 \end{equation}
 
 Since the formulas for the intensity components in
-\cref{eq:photoprod_intensity_moments_norm_unpol,eq:photoprod_intensity_moments_norm_pol}
+\cref{eq:photoprod_intensity_moments_unpol,eq:photoprod_intensity_moments_pol}
 have---up to overall signs---the same form as
 \cref{eq:diffraction_intensity_moments_norm} for the diffractive case,
-we can apply the same arguments that lead us to
+we can apply the same arguments that led us to
 \cref{eq:diffraction_intensity_moments_general}.  Thus, all intensity
 components are real-valued and only moments with $M \geq 0$ are
 required to calculate them, \ie
@@ -376,7 +385,8 @@ Eq.~(A15) in \refCite{Mathieu:2019fts}.}
   \prescript{2}{}{\varrho}^{\ell\, \ell'}_{m\, m'}
   = -(-1)^{m - m'}\, \varrho^{\ell'\, \ell}_{{-m}\, {-m'}}.
 \end{equation}
-The first equation is analogous to
+The equation for $\prescript{0}{}{\varrho}^{\ell\, \ell'}_{m\, m'}$ is
+analogous to
 \cref{eq:diffraction_spin_dens_parity}
 
 Using this together with
@@ -429,35 +439,42 @@ must be purely imaginary.  Consequently, from
 \begin{align}
   \label{eq:photoprod_moment_0_real}
   H_0(L, M)
-  \mustBeEq{}& \frac{1}{2 \pi}\, \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  \mustBeEq{}& \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{2 \pi} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
   \intensity(\Omega, \Phi)\, y_L^M(\theta)\, \cos(M\, \phi)
   \\
   \label{eq:photoprod_moment_0_imag}
   0
-  \mustBeEq{}& \frac{1}{2 \pi}\, \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  \mustBeEq{}& \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{2 \pi} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
   \intensity(\Omega, \Phi)\, y_L^M(\theta)\, \sin(M\, \phi)
   \\
   \label{eq:photoprod_moment_1_real}
   H_1(L, M)
-  \mustBeEq{}& \frac{1}{\pi P_\gamma}\, \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  \mustBeEq{}& \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{\pi P_\gamma} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
   \intensity(\Omega, \Phi)\, y_L^M(\theta)\, \cos(M\, \phi)\, \cos(2 \Phi)
   \\
   \label{eq:photoprod_moment_1_imag}
   0
-  \mustBeEq{}& \frac{1}{\pi P_\gamma}\, \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  \mustBeEq{}& \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{\pi P_\gamma} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
   \intensity(\Omega, \Phi)\, y_L^M(\theta)\, \sin(M\, \phi)\, \cos(2 \Phi)
   \\
   \label{eq:photoprod_moment_2_real}
   0
-  \mustBeEq{}& \frac{1}{\pi P_\gamma}\, \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  \mustBeEq{}& \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{\pi P_\gamma} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
   \intensity(\Omega, \Phi)\, y_L^M(\theta)\, \cos(M\, \phi)\, \sin(2 \Phi)
   \\
   \label{eq:photoprod_moment_2_imag}
   H_2(L, M)
-  \mustBeEq{}& -\imag \frac{1}{\pi P_\gamma}\, \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
-  \intensity(\Omega, \Phi)\, y_L^M(\theta)\, \sin(M\, \phi)\, \sin(2 \Phi)
+  \mustBeEq{}& -\imag \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{\pi P_\gamma} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  \intensity(\Omega, \Phi)\, y_L^M(\theta)\, \sin(M\, \phi)\, \sin(2 \Phi).
 \end{align}
-The first two equations are equivalent to
+\Cref{eq:photoprod_moment_0_real,eq:photoprod_moment_0_imag} are
+equivalent to
 \cref{eq:diffraction_moments_real,eq:diffraction_moments_imag}.  Note
 that since $\sin(M\, \phi) = 0$ for $M = 0$,
 \begin{equation}
@@ -512,10 +529,10 @@ in~$\phi$.  In addition, $\intensity_1(\Omega)$ is multiplied by a
 $\Phi$-even term in \cref{eq:photoprod_intensity_sum}, whereas
 $\intensity_2(\Omega)$ is multiplied by a $\Phi$-odd term.  This means
 that each of the two polarized terms in
-\cref{eq:photoprod_intensity_sum} has identical symmetry properties
-in~$\phi$ and~$\Phi$, \ie the first polarized term is even in~$\phi$
-and~$\Phi$, while the second polarized term is odd in~$\phi$
-and~$\Phi$.  Note that when marginalizing the intensity in
+\cref{eq:photoprod_intensity_sum} has the same symmetry in~$\phi$
+and~$\Phi$, \ie the first polarized term is even in~$\phi$ and~$\Phi$,
+while the second polarized term is odd in~$\phi$ and~$\Phi$.  Note
+that when marginalizing the intensity in
 \cref{eq:photoprod_intensity_sum} over~$\Phi$, the resulting
 distribution must be even in~$\phi$.
 
@@ -849,10 +866,12 @@ moments, because of arguments analogous to the ones given below
 \cref{eq:diffraction_moments_meas}, \ie for $M \neq 0$ all measured
 moments are in general complex-valued.
 
-With the above moments, the intensity can be written as a sum of three
-measured intensities, \ie\footnote{We use the same sign convention for
-the intensity components as in \cref{eq:photoprod_intensity_sum}.}
+With the moments in \cref{eq:photoprod_moments_meas}, the intensity
+can be written as a sum of three measured intensities, \ie\footnote{We
+use the same sign convention for the intensity components as in
+\cref{eq:photoprod_intensity_sum}.}
 \begin{equation}
+  \label{eq:photoprod_intensity_meas_components}
   \intensity_\text{meas}(\Omega, \Phi)
   = \intensity_0^\text{meas}(\Omega) - \intensity_1^\text{meas}(\Omega, \Phi) - \intensity_2^\text{meas}(\Omega, \Phi)
 \end{equation}
@@ -866,9 +885,13 @@ with
     -\sin(2 \Phi) & for $i = 2$.
   \end{cases*}
 \end{equation}
-The first equation is equivalent to
+The equation for $i = 0$ is equivalent to
 \cref{eq:diffraction_intensity_moments_meas}.  Note that
-$\intensity_0^\text{meas}$ is independent of~$\Phi$.
+$\intensity_0^\text{meas}$ is independent of~$\Phi$.  Also note that
+since $\eta(\Omega, \Phi)$ can be any function of~$\Phi$, the
+intensity components in \cref{eq:photoprod_intensity_meas} are not
+directly related to the ones in
+\cref{eq:photoprod_intensity_meas_components}.
 
 To relate the measured to the physical moments, we insert
 \cref{eq:photoprod_intensity_meas} and the moment decomposition of the
@@ -877,7 +900,8 @@ physical intensity components from
 into \cref{eq:photoprod_moments_meas}:
 \begin{align}
   H_0^\text{meas}(L, M)
-  ={}& \frac{1}{2 \pi}\, \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  ={}& \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{2 \pi} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
   \eta(\Omega, \Phi) \sBrk[2]{\intensity_0(\Omega)
   - \intensity_1(\Omega)\, P_\gamma\, \cos(2 \Phi)
   - \intensity_2(\Omega)\, P_\gamma\, \sin(2 \Phi)}
@@ -918,7 +942,8 @@ the sets of basis functions and acceptance integrals by writing out
 the equations for $H_{1, 2}^\text{meas}(L, M)$, \ie
 \begin{align}
   H_1^\text{meas}(L, M)
-  ={}& \frac{1}{\pi P_\gamma}\, \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  ={}& \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{\pi P_\gamma} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
   \eta(\Omega, \Phi) \sBrk[2]{\intensity_0(\Omega)
   - \intensity_1(\Omega)\, P_\gamma\, \cos(2 \Phi)
   - \intensity_2(\Omega)\, P_\gamma\, \sin(2 \Phi)}\,
@@ -953,7 +978,8 @@ the equations for $H_{1, 2}^\text{meas}(L, M)$, \ie
 and
 \begin{align}
   H_2^\text{meas}(L, M)
-  ={}& \frac{1}{\pi P_\gamma}\, \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  ={}& \sqrt{\frac{4 \pi}{2 L + 1}} \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{\pi P_\gamma} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
   \eta(\Omega, \Phi) \sBrk[2]{\intensity_0(\Omega)
   - \intensity_1(\Omega)\, P_\gamma\, \cos(2 \Phi)
   - \intensity_2(\Omega)\, P_\gamma\, \sin(2 \Phi)}\,
@@ -1048,7 +1074,9 @@ function, \ie
     f^\text{meas}_{1, L M}(\Omega, \Phi) \\
     f^\text{meas}_{2, L M}(\Omega, \Phi)
   \end{pmatrix}
-  = \frac{1}{\pi}\, \sqrt{\frac{4 \pi}{2 L + 1}}\, Y_L^{M *}(\Omega)
+  = \sqrt{\frac{4 \pi}{2 L + 1}}\,
+  Y_L^{M *}(\Omega)\,
+  \frac{1}{\pi}
   \begin{pmatrix}
     1 / 2 \\
     \cos(2 \Phi) / P_\gamma \\
@@ -1077,9 +1105,10 @@ equations analogous to \cref{eq:diffraction_integral_matrix_detail}:
   \rBrk[0]{\mat{I}^\text{acc}}_{i 0, L M\, L' M'}
   ={}&
   \begin{multlined}[t]
-    \frac{1}{\pi}\, \sqrt{\dfrac{2 L' + 1}{2 L + 1}}\, (2 - \delta_{M' 0})
+    \sqrt{\dfrac{2 L' + 1}{2 L + 1}}\, (2 - \delta_{M' 0})
     \int_{-1}^{+1}\!\!\! \dif{\cos \theta}\,
-    \dUnderbrace{y_L^M(\theta)\, y_{L'}^{M'}(\theta)}{\in \mathbb{R}}
+    \dUnderbrace{y_L^M(\theta)\, y_{L'}^{M'}(\theta)}{\in \mathbb{R}}\,
+    \frac{1}{\pi}
     \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \begin{cases}
       1 / 2 & \text{for $i = 0$}, \\
       \cos(2 \Phi) / P_\gamma & \text{for $i = 1$}, \\
@@ -1095,9 +1124,10 @@ equations analogous to \cref{eq:diffraction_integral_matrix_detail}:
   \rBrk[0]{\mat{I}^\text{acc}}_{i 1, L M\, L' M'}
   ={}&
   \begin{multlined}[t]
-    \frac{P_\gamma}{\pi}\, \sqrt{\dfrac{2 L' + 1}{2 L + 1}}\, (2 - \delta_{M' 0})
+    \sqrt{\dfrac{2 L' + 1}{2 L + 1}}\, (2 - \delta_{M' 0})
     \int_{-1}^{+1}\!\!\! \dif{\cos \theta}\,
-    y_L^M(\theta)\, y_{L'}^{M'}(\theta)
+    y_L^M(\theta)\, y_{L'}^{M'}(\theta)\,
+    \frac{P_\gamma}{\pi}
     \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \cos(2 \Phi)\, \begin{cases}
       1 / 2 & \text{for $i = 0$}, \\
       \cos(2 \Phi) / P_\gamma & \text{for $i = 1$}, \\
@@ -1113,9 +1143,10 @@ equations analogous to \cref{eq:diffraction_integral_matrix_detail}:
   \rBrk[0]{\mat{I}^\text{acc}}_{i 2, L M\, L' M'}
   ={}&
   \begin{multlined}[t]
-    \frac{P_\gamma}{\pi}\, \sqrt{\dfrac{2 L' + 1}{2 L + 1}}\, (2 - \delta_{M' 0})
+    \sqrt{\dfrac{2 L' + 1}{2 L + 1}}\, (2 - \delta_{M' 0})
     \int_{-1}^{+1}\!\!\! \dif{\cos \theta}\,
-    y_L^M(\theta)\, y_{L'}^{M'}(\theta)
+    y_L^M(\theta)\, y_{L'}^{M'}(\theta)\,
+    \frac{P_\gamma}{\pi}
     \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \sin(2 \Phi)\, \begin{cases}
       1 / 2 & \text{for $i = 0$}, \\
       \cos(2 \Phi) / P_\gamma & \text{for $i = 1$}, \\
@@ -1318,7 +1349,10 @@ maximum-likelihood approach to estimate the moments from the data.  In
 order to derive the likelihood function, we reformulate the physical
 intensity distribution by inserting
 \cref{eq:photoprod_intensity_0_moments_real,eq:photoprod_intensity_1_moments_real,eq:photoprod_intensity_2_moments_imag}
-into \cref{eq:photoprod_intensity_sum} and defining new basis functions $f_{i, L M}(\Omega, \Phi)$:
+into \cref{eq:photoprod_intensity_sum} and defining new basis
+functions $f_{i, L M}(\Omega, \Phi)$:\footnote{Up to a phase factor in
+$f_{2, L M}(\Omega, \Phi)$ the basis functions are identical to the
+ones defined in \cref{eq:photoprod_phys_basis_fcn}.}
 \begin{align}
   \intensity(\Omega, \Phi)
   = \sum_{L = 0}^\infty \sum_{M = 0}^{L} \Bigg\{%
@@ -1573,7 +1607,7 @@ intensity distribution, which models signal events only, may still
 become zero, leading to singularities in the likelihood function.}
 Even a single event in the data sample with a negative intensity value
 violates the assumptions underlying the maximum-likelihood approach
-and may hence derail the maximizatio  n of the likelihood function.  A
+and may hence derail the maximization of the likelihood function.  A
 simple way of circumventing this issue is to perform many fit attempts
 with random start values for~\vect{H}.
 
@@ -1959,7 +1993,7 @@ standard deviation of~0.1, while the background is generated
 uniformly.  The signal band in the discriminating variable is $[-0.3,
 +0.3]$.  Events in this range, are assigned a weight of $w_k = +1$.
 The sidebands are $[-1.0, -0.4]$ and $[+0.4, +1.0]$.  Events in these
-ranges are assigned a weight of $w_k = -1/2$.\todo{add bands as well
+ranges are assigned a weight of $w_k = -1/2$.\todo{Add bands as well
 as signal and background components to
 \cref{fig:photoprod_study_weighted_discr_var_10M}}
 
