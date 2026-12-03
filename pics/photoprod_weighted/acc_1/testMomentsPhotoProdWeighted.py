@@ -146,7 +146,7 @@ if __name__ == "__main__":
   canv = ROOT.TCanvas()
   histStack.Draw("NOSTACK")
   legend = canv.BuildLegend(0.7, 0.75, 0.99, 0.99)
-  # shade signal region and side bands
+  # shade signal region and sidebands
   canv.Update()
   box = ROOT.TBox()
   for bounds in (signalRange, *sideBands):

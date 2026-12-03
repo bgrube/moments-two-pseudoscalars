@@ -30,3 +30,4 @@ Wirtinger
 iid
 sideband
 sidebands
+Hermitian
