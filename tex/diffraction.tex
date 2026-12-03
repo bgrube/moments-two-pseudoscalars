@@ -1330,14 +1330,14 @@ rectangular $m \times n$ complex matrix and the equation system in
 \cref{eq:diffraction_moments_meas_matrix} becomes
 overdetermined.\footnote{If $\mat{I}^\text{acc}$~has a column rank
 larger than~$n$.}  Such an equation system lacks an exact solution,
-but we can calculate an approximate solution using the
-pseudo-inverse~$\rBrk[0]{\mat{I}^\text{acc}}^\dagger \in \mathbb{C}^{n
+but we can calculate an approximate solution using the Moore-Penrose
+pseudo-inverse~$\rBrk[0]{\mat{I}^\text{acc}}^+ \in \mathbb{C}^{n
 \times m}$ of the acceptance integral matrix
 \ie
 \begin{equation}
   \label{eq:diffraction_phys_moments_pseudo}
   \vect{H}
-  = \rBrk[0]{\mat{I}^\text{acc}}^\dagger\, \vect{H}_\text{meas},
+  = \rBrk[0]{\mat{I}^\text{acc}}^+\, \vect{H}_\text{meas},
 \end{equation}
 which corresponds to the linear least-squares solution (see \eg
 Sec.~3.5.2 in \refCite{Grayer:1974cr}).
@@ -1404,9 +1404,9 @@ uncertainty propagation is complicated by the fact that, in general,
 the measured moments $\hat{\vect{H}}_\text{meas}$~as well as the
 (pseudo-)inverse of the acceptance
 matrix---$\rBrk[0]{\mat{I}^\text{acc}}^{-1}$ and
-$\rBrk[0]{\mat{I}^\text{acc}}^\dagger$, respectively---are
-complex-valued.  The most convenient way to formulate uncertainty
-propagation for complex-valued quantities is to use Wirtinger
+$\rBrk[0]{\mat{I}^\text{acc}}^+$, respectively---are complex-valued.
+The most convenient way to formulate uncertainty propagation for
+complex-valued quantities is to use Wirtinger
 calculus\footnote{Sometimes this is also referred to as
 $\mathbb{C}\mathbb{R}$-calculus.}~\cite{wikipedia:WirtingerCalculus,Wirtinger:1927,Kreutz-Delgado:2009,Grube:2023}.
 In this approach, the linear uncertainty propagation for
@@ -1652,7 +1652,7 @@ where we have applied the rules from matrix calculus (see \eg\
 In case, \cref{eq:diffraction_phys_moments_pseudo} is used to
 calculate the physical moments, we obtain the corresponding
 expressions by replacing~$\rBrk[0]{\mat{I}^\text{acc}}^{-1}$ with the
-pseudo-inverse~$\rBrk[0]{\mat{I}^\text{acc}}^\dagger$ in
+Moore-Penrose pseudo-inverse~$\rBrk[0]{\mat{I}^\text{acc}}^+$ in
 \cref{eq:J_Hermitian_pseudo_moments,eq:J_augmented_moments}.
 
 Using the above expressions, along with
