@@ -1615,10 +1615,11 @@ where
     \dpd{H_n}{H_{\text{meas}, 1}} & \cdots & \dpd{H_n}{H_{\text{meas}, m}}
   \end{pmatrix}
   \in \mathbb{C}^{n \times m}
-  \end{equation}
-is the Jacobian matrix \wrt~$\vect{H}_\text{meas}$\footnote{The column
-and row indices of~$\mat{J}$ enumerate all combinations of~$L$ and~$M$
-in the considered set of moments.} and
+\end{equation}
+is the Jacobian matrix
+\wrt~$\vect{H}_\text{meas}$\footnote{\label{fn:jacobian_indices}The
+column and row indices of~$\mat{J}$ enumerate all combinations of~$L$
+and~$M$ in the considered set of moments.} and
 \begin{equation}
   \tilde{\mat{J}}
   = \pd{\vect{H}}{{\vect{H}_\text{meas}^*}}
@@ -1684,6 +1685,90 @@ amplitudes, as obtained from a PWA fit using
 \cref{eq:diffraction_moments_pw_refl_norm}.  In the limit where the
 PWA model describes the data perfectly, the two sets of moments are
 expected to be identical.
+
+
+\subsubsection{Converting unnormalized to normalized moments}%
+\label{sec:diffraction:unnormalized_to_normalized_moments}
+
+For some analyses, it is more straightforward to work with normalized
+moments rather than the unnormalized ones.  The normalization is
+typically chosen such that the lowest moment $H(0, 0)$, corresponding
+to the total intensity, is set to unity.  Explicitly, if $H(L, M)$ are
+the unnormalized moments, the normalized moments are given by
+\begin{equation}
+  \label{eq:diffraction_moments_normalized}
+  \bar{H}(L, M) = \frac{H(L, M)}{H(0, 0)},
+  \qquad\text{such that}\qquad
+  \bar{H}(0, 0) = 1.
+\end{equation}
+Or equivalently, in vector notation:
+\begin{equation}
+  \bar{\vect{H}}
+  = \frac{1}{H(0, 0)}\, \vect{H}
+  = \begin{pmatrix}
+    1,
+    \bar{H}(1, 0),
+    \bar{H}(1, 1),
+    \ldots,
+    \bar{H}(L_\text{max}, 0),
+    \ldots,
+    \bar{H}(L_\text{max}, L_\text{max})
+  \end{pmatrix}^T
+  \in \mathbb{C}^n.
+\end{equation}
+
+As in \cref{sec:diffraction:estimation_uncert}, we use Wirtinger
+calculus to propagate the uncertainties of the unnormalized moments,
+represented by the augmented covariance matrix
+$\underaccent{\bar}{\covMatSym}_{\!\vect{H}}$, to the normalized
+moments.  We apply linear uncertainty propagation, \ie
+\begin{equation}
+  \underaccent{\bar}{\covMatSym}_{\!\bar{\vect{H}}}
+  = \underaccent{\bar}{\mat{J}}\, \underaccent{\bar}{\covMatSym}_{\!\vect{H}}\, \underaccent{\bar}{\mat{J}}^\dagger,
+\end{equation}
+with~$\underaccent{\bar}{\mat{J}}$ being the augmented Jacobian matrix
+of the transformation in \cref{eq:diffraction_moments_normalized}.
+Using \cref{eq:J_augmented}, we
+construct~$\underaccent{\bar}{\mat{J}}$ from the Jacobian
+matrix\footnote{See \cref{fn:jacobian_indices}.}
+\begin{equation}
+  \mat{J}
+  = \pd{\bar{\vect{H}}}{\vect{H}}
+  = \begin{pmatrix}
+    \dpd{\bar{H}_1}{\vect{H}} \\
+    \vdots \\
+    \dpd{\bar{H}_n}{\vect{H}}
+  \end{pmatrix}
+  = \begin{pmatrix}
+    \dpd{\bar{H}_1}{H_1} & \cdots & \dpd{\bar{H}_1}{H_n} \\
+    \vdots & & \vdots \\
+    \dpd{\bar{H}_n}{H_1} & \cdots & \dpd{\bar{H}_n}{H_n}
+  \end{pmatrix}
+  \in \mathbb{C}^{n \times n}
+  \quad\text{with}\quad
+  J_{i j}
+  = \dpd{\bar{H}_i}{H_j}
+  = \begin{cases}
+    \dfrac{1}{H(0, 0)},              & i = j \neq 1 \\[2ex]
+    -\dfrac{H(L_i, M_i)}{H(0, 0)^2}, & i \neq 1, j = 1 \\[2ex]
+    0, & \text{otherwise}
+  \end{cases}
+\end{equation}
+and the conjugate Jacobian matrix
+\begin{equation}
+  \tilde{\mat{J}}
+  = \pd{\bar{\vect{H}}}{{\vect{H}^*}}
+  = \zeroMat{n}{n}.
+\end{equation}
+
+Note that since $\bar{H}(0, 0) = 1$ by definition, the corresponding
+rows and columns
+in~$\underaccent{\bar}{\covMatSym}_{\!\bar{\vect{H}}}$ are zero.  Also
+note that linear uncertainty propagation is a good approximation only
+for small uncertainties.  Especially if the uncertainty of $H(0, 0)$
+is large, the distribution of the moment ratios can become
+non-Gaussian.  In that case, bootstrapping methods may be more
+reliable for estimating the uncertainties of the normalized moments.
 
 
 \subsubsection{Moment decomposition of the detection efficiency}%
