@@ -103,8 +103,22 @@
 % ------------------------------------------------------------------------------
 % math symbols
 \newcommand*{\imag}{\ensuremath{\mathbbmsl{i}}}  % alternatives: \Complex{I,J}, \ii, \jj, or \{i,j}math
-\newcommand*{\vect}[1]{\ensuremath{\bm{\mathrm{#1}}}}  % vector: bold-face upright; use upgreek macros for greek letters
-\newcommand*{\mat}[1]{\ensuremath{\vect{#1}}}          % matrix: same as vector
+\newcommand*{\vect}[1]{\ensuremath{\bm{\mathrm{#1}}}}            % vector: bold-face upright; use upgreek macros for greek letters
+\newcommand*{\mat}[1]{\ensuremath{\vect{#1}}}                    % matrix: same as vector
+\NewDocumentCommand{\identMat}{s}  % identity matrix
+{%
+  \IfBooleanTF{#1}%
+    {\ensuremath{\mat{1}}}%
+    {\identMatNoStar}%
+}
+\newcommand*{\identMatNoStar}[2]{\ensuremath{\mat{1}^{#1 \times #2}}}  % identity matrix
+\NewDocumentCommand{\zeroMat}{s}  % zero matrix
+{%
+  \IfBooleanTF{#1}%
+    {\ensuremath{\mat{0}}}%
+    {\zeroMatNoStar}%
+}
+\newcommand*{\zeroMatNoStar}[2]{\ensuremath{\mat{0}^{#1 \times #2}}}  % zero matrix
 \newcommand*{\chisq}{\ensuremath{\chi^2}\xspace}
 % overwrite definition of \dif from commath package; add power as optional argument
 \renewcommand*{\dif}[1][]{\ifthenelse{\equal{#1}{}}{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}^{#1}}}
