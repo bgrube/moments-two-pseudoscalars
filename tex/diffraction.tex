@@ -746,9 +746,11 @@ calculated from those with $M \geq 0$ using
 \cref{eq:diffraction_moment_sym_2}.  Assuming an ideal detector with
 perfect acceptance, the events will follow the distribution
 $\intensity(\Omega)$.  A data sample with $N$~events is represented by
+the intensity distribution
 \begin{equation}
   \label{eq:diffraction_intensity_data_sample}
   \intensity(\Omega)
+  = \sum_{i = 1}^N \delta^{(2)}(\Omega - \Omega_i)
   = \sum_{i = 1}^N \delta(\theta - \theta_i)\, \delta(\phi - \phi_i),
 \end{equation}
 where~$\theta_i$ and~$\phi_i$ are the measured angles for event~$i$.
@@ -1308,25 +1310,26 @@ is a square matrix with size~$n$ defined by the maximum value
 $L_\text{max}$ of~$L$ and~$L'$, that we consider for the measured and
 physical moments.  The estimated values of the physical
 moments~\vect{H} may therefore depend on the choice of~$L_\text{max}$.
-On one hand, $L_\text{max}$~must be large enough to capture all
+On the one hand, $L_\text{max}$~must be large enough to capture all
 relevant physics and acceptance effects in the measured moments.  On
 the other hand, choosing~$L_\text{max}$ too large can result in many
-elements of~$\mat{I}^\text{acc}$ approaching zero, which may lead to
-numerical instabilities in its inversion and to inflated uncertainty
-estimates for the physical moments, as~$\mat{I}^\text{acc}$ may
-develop small eigenvalues with increasing~$L_\text{max}$.  In case the
-detection efficiency is close to zero over wide ranges of the phase
-space, $\mat{I}^\text{acc}$~may even become singular.  In this case,
-certain moments may become immeasurable and one has to revert to the
-support-vector moments developed by R.~Jones~\cite{Jones:2023}.
+elements of~$\mat{I}^\text{acc}$ approaching zero, leading to small
+eigenvalues of~$\mat{I}^\text{acc}$ and causing numerical
+instabilities in its inversion, which lead to inflated uncertainty
+estimates for the physical moments.  In case the detection efficiency
+is close to zero over wide ranges of the phase space,
+$\mat{I}^\text{acc}$~may even become singular.  In this case, certain
+moments may become immeasurable and one has to revert to the
+support-vector moments developed by R.~Jones in \refCite{Jones:2023}.
 
 For a given~$L_\text{max}$, the estimates for the physical
-moments~\vect{H} and their uncertainties can be improved by
-determining a larger set of measured moments~$\vect{H}_\text{meas}\in
-\mathbb{C}^m$, with $m = (L_\text{max}^\text{meas} + 1)
-(L_\text{max}^\text{meas} + 2) / 2$ and $L_\text{max}^\text{meas} >
-L_\text{max}$, from the data.  In this case, $\mat{I}^\text{acc}$ is a
-rectangular $m \times n$ complex matrix and the equation system in
+moments~\vect{H} and their uncertainties can potentially be improved
+by determining a larger set of measured
+moments~$\vect{H}_\text{meas}\in \mathbb{C}^m$, with $m =
+(L_\text{max}^\text{meas} + 1) (L_\text{max}^\text{meas} + 2) / 2$ and
+$L_\text{max}^\text{meas} > L_\text{max}$, from the data.  In this
+case, $\mat{I}^\text{acc}$ is a rectangular $m \times n$ complex
+matrix and the equation system in
 \cref{eq:diffraction_moments_meas_matrix} becomes
 overdetermined.\footnote{If $\mat{I}^\text{acc}$~has a column rank
 larger than~$n$.}  Such an equation system lacks an exact solution,
@@ -1352,11 +1355,11 @@ Carlo simulations (see
 \cref{eq:diffraction_integral_matrix_mc,eq:diffraction_integral_matrix_mc_weighted})---must
 cancel the imaginary parts of the measured moments, which are
 estimated from real data (see \cref{sec:diffraction:estimation_uncert}
-below).  Deviations from \cref{eq:diffraction_moment_real} of the
-physical moments estimated from data may indicate that the detector
+below).  If the physical moments estimated from data deviate from
+\cref{eq:diffraction_moment_real}, this may indicate that the detector
 model does not accurately reproduce the $\phi$-odd component of the
-detection efficiency.\todo{Imaginary parts of physical moments
-may be also caused by baryon and double-Regge contributions.}
+detection efficiency.\todo{Imaginary parts of physical moments may be
+also caused by baryon and double-Regge contributions.}
 
 
 \subsubsection{Estimation of measured moments and uncertainty propagation}%
