@@ -1637,7 +1637,7 @@ Hence,
   \quad\text{and}\quad
   \tilde{\mat{J}}
   = \pd{\vect{H}}{{\vect{H}_\text{meas}^*}}
-  = \mat{0},
+  = \zeroMat{n}{m},
 \end{equation}
 where we have applied the rules from matrix calculus (see \eg\
 \refCite{wikipedia:MatrixCalculus}).  Consequently,
@@ -1645,8 +1645,8 @@ where we have applied the rules from matrix calculus (see \eg\
   \label{eq:J_augmented_moments}
   \underaccent{\bar}{\mat{J}}
   = \begin{pmatrix*}[l]
-    \rBrk[0]{\mat{I}^\text{acc}}^{-1} & \mat{0} \\
-    \mat{0}                           & \rBrk[1]{\rBrk[0]{\mat{I}^\text{acc}}^{-1}}^*
+    \rBrk[0]{\mat{I}^\text{acc}}^{-1} & \zeroMat* \\
+    \zeroMat*                         & \rBrk[1]{\rBrk[0]{\mat{I}^\text{acc}}^{-1}}^*
   \end{pmatrix*}.
 \end{equation}
 In case, \cref{eq:diffraction_phys_moments_pseudo} is used to

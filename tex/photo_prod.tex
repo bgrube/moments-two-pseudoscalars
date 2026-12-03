@@ -2333,8 +2333,8 @@ and the augmented Jacobian matrix becomes block-diagonal (see
   \label{eq:photoprod_data_sample_jacobian_aug}
   \underaccent{\bar}{\mat{J}}
   = \begin{pmatrix*}[c]
-    \mat{J} & \mat{0} \\
-    \mat{0} & \mat{J}^*
+    \mat{J}   & \zeroMat* \\
+    \zeroMat* & \mat{J}^*
   \end{pmatrix*}
   \in \mathbb{C}^{(2n\, N_\text{s}) \times 2n}.
 \end{equation}
@@ -2378,7 +2378,7 @@ simple sum over the data samples, we have
 and consequently
 \begin{equation}
   \dpd{\hat{\vect{H}}_\text{tot}}{\rBrk[1]{\prescript{(j)}{}{\vphantom{\vect{H}}}\hat{\vect{H}}}}
-  = \mat{1}_{n \times n}.
+  = \identMat{n}{n}.
 \end{equation}
 Inserting this into \cref{eq:photoprod_data_sample_jacobian}, we
 obtain
@@ -2387,7 +2387,7 @@ obtain
   \mat{J}
   = \mat{J}^*
   = \begin{pmatrix}
-    \mat{1}_{n \times n}, \ldots, \mat{1}_{n \times n}
+    \identMat{n}{n}, \ldots, \identMat{n}{n}
   \end{pmatrix}.
 \end{equation}
 
