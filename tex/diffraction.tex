@@ -918,13 +918,13 @@ Carlo integration of $f_{L M}(\Omega)$ (see \eg\
 \refCite{wikipedia:MonteCarloIntegration}).
 
 Note that in the case of constant weights, \ie $w_i = w~ \forall i$,
-because $f_{0 0}(\Omega_i) = 1$ (see \cref{eq:diffraction_norm_00}),
 we have
 \begin{equation}
   w_i\, f_{0 0}(\Omega_i) - \exptValEst[1]{w\, f_{0 0}(\Omega)}
   = w - \exptValEst[1]{w}
-  = 0.
+  = 0
 \end{equation}
+because $f_{0 0}(\Omega_i) = 1$ (see \cref{eq:diffraction_norm_00}).
 Hence,
 \begin{equation}
   \label{eq:diffraction_H0_cov_unweighted}
@@ -939,11 +939,10 @@ Hence,
 This is because $\hat{H}(0, 0) = w\, N$, where $w$~and $N$~are both
 fixed and hence not random variables.\footnote{Note that in the case
 of individual event weights, the covariances in
-\cref{eq:diffraction_H0_cov_unweighted} are non-zero, because in this
-case $\hat{H}(0, 0) = N_\text{sig}$ (see \cref{eq:event_weights_norm})
-and for fixed~$N$ the number of signal events is a random variable.}
-The above is in particular true for the unweighted case, where $w =
-1$.
+\cref{eq:diffraction_H0_cov_unweighted} are non-zero because
+$\hat{H}(0, 0) = N_\text{sig}$ (see \cref{eq:event_weights_norm}) and
+for fixed~$N$ the number of signal events is a random variable.} The
+above is in particular true for the unweighted case, where $w = 1$.
 
 If the number~$N$ of events in the data sample is not constant but a
 random variable instead, we have to take into account the statistical
@@ -1095,11 +1094,12 @@ moments\footnote{\Confer
   = \sqrt{\frac{4 \pi}{2 L + 1}}\, \int_{4 \pi}\!\!\!\! \dif{\Omega}\, \eta(\Omega)\, \intensity(\Omega)\, Y_L^{M *}(\Omega).
 \end{equation}
 Note that \cref{eq:diffraction_moment_sym_1,eq:diffraction_HL0_real}
-still hold for the measured moments, because they are related only to
+still hold for the measured moments because they are related only to
 the symmetry properties of the spherical harmonics in
 \cref{eq:spherical_harm_sym}.  This means that $H_\text{meas}(L, 0)
 \in \mathbb{R}$ and that we have to calculate the measured moments
-only for $M \geq 0$.\footnote{\label{fn:real_valued_spherical_harmonics}Alternatively,
+only for $M \geq
+0$.\footnote{\label{fn:real_valued_spherical_harmonics}Alternatively,
 one could use the real-valued spherical harmonics $Y_{L M}$ as
 defined, for example, in \refsCite{wikipedia:sphericalHarm,Jones:2023}
 with $-L \leq M \leq +L$.  By convention, the real-valued spherical
@@ -1631,7 +1631,7 @@ The advantage of Wirtinger calculus is that~$\mat{J}$
 and~$\tilde{\mat{J}}$ are easily calculable using the same rules as
 for real-valued expressions if one considers
 \cref{eq:diffraction_phys_moments} as a function of two independent
-variables, $\vect{H}_\text{meas}$ and~$\vect{H}_\text{meas}^*$.
+variables, $\vect{H}_\text{meas}$~and~$\vect{H}_\text{meas}^*$.
 Hence,
 \begin{equation}
   \label{eq:J_Hermitian_pseudo_moments}
@@ -1659,8 +1659,8 @@ expressions by replacing~$\rBrk[0]{\mat{I}^\text{acc}}^{-1}$ with the
 Moore-Penrose pseudo-inverse~$\rBrk[0]{\mat{I}^\text{acc}}^+$ in
 \cref{eq:J_Hermitian_pseudo_moments,eq:J_augmented_moments}.
 
-Using the above expressions, along with
-$\hat{\underaccent{\bar}{\covMatSym}}_{\!\hat{\vect{H}}_\text{meas}}$,
+Using the above expressions, along
+with~$\hat{\underaccent{\bar}{\covMatSym}}_{\!\hat{\vect{H}}_\text{meas}}$,
 as given by \cref{eq:diffraction_sample_cov_hermit_meas}
 and---depending on the case---by
 \cref{eq:diffraction_sample_cov_pseudo_meas,eq:cov_augmented} or
@@ -1692,8 +1692,8 @@ expected to be identical.
 
 For some analyses, it is more straightforward to work with normalized
 moments rather than the unnormalized ones.  The normalization is
-typically chosen such that the lowest moment $H(0, 0)$, corresponding
-to the total intensity, is set to unity.  Explicitly, if $H(L, M)$ are
+typically chosen such that the lowest moment~$H(0, 0)$, corresponding
+to the total intensity, is set to unity.  Explicitly, if~$H(L, M)$ are
 the unnormalized moments, the normalized moments are given by
 \begin{equation}
   \label{eq:diffraction_moments_normalized}
@@ -1719,9 +1719,9 @@ Or equivalently, in vector notation:
 
 As in \cref{sec:diffraction:estimation_uncert}, we use Wirtinger
 calculus to propagate the uncertainties of the unnormalized moments,
-represented by the augmented covariance matrix
-$\underaccent{\bar}{\covMatSym}_{\!\vect{H}}$, to the normalized
-moments.  We apply linear uncertainty propagation, \ie
+represented by the augmented covariance
+matrix~$\underaccent{\bar}{\covMatSym}_{\!\vect{H}}$, to the
+normalized moments.  We apply linear uncertainty propagation, \ie
 \begin{equation}
   \underaccent{\bar}{\covMatSym}_{\!\bar{\vect{H}}}
   = \underaccent{\bar}{\mat{J}}\, \underaccent{\bar}{\covMatSym}_{\!\vect{H}}\, \underaccent{\bar}{\mat{J}}^\dagger,
@@ -1765,7 +1765,7 @@ Note that since $\bar{H}(0, 0) = 1$ by definition, the corresponding
 rows and columns
 in~$\underaccent{\bar}{\covMatSym}_{\!\bar{\vect{H}}}$ are zero.  Also
 note that linear uncertainty propagation is a good approximation only
-for small uncertainties.  Especially if the uncertainty of $H(0, 0)$
+for small uncertainties.  Especially if the uncertainty of~$H(0, 0)$
 is large, the distribution of the moment ratios can become
 non-Gaussian.  In that case, bootstrapping methods may be more
 reliable for estimating the uncertainties of the normalized moments.
