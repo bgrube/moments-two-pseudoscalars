@@ -195,14 +195,14 @@ $\intensity_{1, 2}(\Omega; w, t)$ represent additional information
 that is accessible in photoproduction with linearly polarized beam.
 They depend on the photon polarization and are hence modulated by
 different $\Phi$~dependences.  Note that the functions
-$\cBrk[1]{f_0(\Phi), f_1(\Phi), f_2(\Phi)} = \cBrk[1]{1, \cos(2 \Phi),
+$\cBrk[1]{u_0(\Phi), u_1(\Phi), u_2(\Phi)} = \cBrk[1]{1, \cos(2 \Phi),
 \sin(2 \Phi)}$ that modulate the intensity components constitute an
 orthogonal set of functions, \ie
 \begin{equation}
   \label{eq:photoprod_orthogonality_phi}
-  \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, f_i(\Phi)\, f_j(\Phi)
+  \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, u_i(\Phi)\, u_j(\Phi)
   = (1 + \delta_{i 0})\, \pi\, \delta_{i j};
-  \quad i, j = 0 ,1, 2.
+  \quad i, j = \set{0 ,1, 2}.
 \end{equation}
 
 Like for the diffractive case, the partial-wave analysis as well as
@@ -827,8 +827,7 @@ by\footnote{\Confer\ \cref{eq:diffraction_int_meas}.}
 \end{equation}
 where $\eta(\Omega, \Phi)$ describes the detection efficiency.
 
-We obtain the measured moments analogous to
-\cref{eq:diffraction_moments_meas} by decomposing
+To obtain measured moments we decompose
 $\intensity_\text{meas}(\Omega, \Phi)$ into the same three sets of
 orthogonal functions in the $(\Omega, \Phi)$ angular space, \ie
 \begin{equation}
@@ -839,7 +838,31 @@ orthogonal functions in the $(\Omega, \Phi)$ angular space, \ie
   \end{cases},
 \end{equation}
 that we already used to define the physical moments in
-\cref{sec:photoprod:moment}.  Applying the moment operators defined in
+\cref{sec:photoprod:moment}.  Note that using the three basis Note
+that using the three basis functions in~$\Phi$ is a good approximation
+only if the acceptance is approximately independent
+of~$\Phi$.\footnote{If the acceptance has a strong~$\Phi$ dependence,
+the decomposition into only three basis functions in $\Phi$ may not
+be sufficient.  In this case, the measured intensity should be
+expanded in a complete Fourier basis in $\Phi$ with basis functions
+\begin{equation}
+  u_N(\Phi) = \begin{cases*}
+    \cos(N\, \Phi)  & for $N > 0$, \\
+    1               & for $N = 0$, \\
+    \sin(-N\, \Phi) & for $N < 0$, \qquad where $N \in \mathbb{Z}$.
+  \end{cases*}
+\end{equation}
+These functions have the orthogonality relation
+\begin{equation}
+  \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, u_N(\Phi)\, u_M(\Phi)
+  = (1 + \delta_{N 0})\, \pi\, \delta_{N M}
+\end{equation}
+and the completeness relation
+\begin{equation}
+  \sum_{N \in \mathbb{Z}} \frac{1}{(1 + \delta_{N 0})\, \pi}\, u_N(\Phi)\, u_N(\Phi')
+  = \delta(\Phi - \Phi').
+\end{equation}}
+Applying the moment operators defined in
 \cref{eq:photoprod_moment_operator}, we get three sets of measured
 moments that are given by
 \begin{equation}
@@ -847,28 +870,60 @@ moments that are given by
   H_i^\text{meas}(L, M)
   = \hat{\mathcal{H}}_i(L, M)\, \intensity_\text{meas}(\Omega, \Phi)
   \quad\text{with}\quad
-  i = \set{0, 1, 2}.
+  i = \set{0, 1, 2},
 \end{equation}
-This is equivalent to
-\cref{eq:photoprod_moments}
-and the equation for $H_0^\text{meas}(L, M)$ is equivalent to
-\cref{eq:diffraction_moments_meas} for the diffractive case.  Note
-that \cref{eq:photoprod_moments_sym_1,eq:photoprod_HiL0_real} still
-hold for the measured moments, because they are related only to the
-symmetry properties of the spherical harmonics in
+which is analogous to \cref{eq:photoprod_moments}.  Explicitly, the
+measured moments are
+\begin{align}
+  \label{eq:photoprod_moments_H0_meas}
+  H_0^\text{meas}(L, M)
+  ={}& \sqrt{\frac{4 \pi}{2 L + 1}}
+  \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{2 \pi}
+  \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  \intensity_\text{meas}(\Omega, \Phi)\,
+  Y_L^{M *}(\Omega)
+  \\
+  \label{eq:photoprod_moments_H1_meas}
+  H_1^\text{meas}(L, M)
+  ={}& \sqrt{\frac{4 \pi}{2 L + 1}}
+  \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{\pi P_\gamma}
+  \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  \intensity_\text{meas}(\Omega, \Phi)\,
+  Y_L^{M *}(\Omega)
+  \cos(2 \Phi)
+  \\
+  \label{eq:photoprod_moments_H2_meas}
+  H_2^\text{meas}(L, M)
+  ={}& \sqrt{\frac{4 \pi}{2 L + 1}}
+  \int_{4 \pi}\!\!\!\! \dif{\Omega}\,
+  \frac{1}{\pi P_\gamma}
+  \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\,
+  \intensity_\text{meas}(\Omega, \Phi)\,
+  Y_L^{M *}(\Omega)
+  \sin(2 \Phi),
+\end{align}
+where \cref{eq:photoprod_moments_H0_meas} is analogous to
+\cref{eq:diffraction_moments_meas} for the diffractive case.
+
+Note that \cref{eq:photoprod_moments_sym_1,eq:photoprod_HiL0_real}
+still hold for the measured moments because they are related only to
+the symmetry properties of the spherical harmonics in
 \cref{eq:spherical_harm_sym}.  This means that $H_i^\text{meas}(L, 0)
 \in \mathbb{R}$ and that we have to calculate the measured moments
 only for $M \geq 0$ (see also
 \cref{fn:real_valued_spherical_harmonics}).  In contrast,
 \cref{eq:photoprodP_moments_real_imag} does not hold for the measured
-moments, because of arguments analogous to the ones given below
+moments because of arguments analogous to the ones given below
 \cref{eq:diffraction_moments_meas}, \ie for $M \neq 0$ all measured
 moments are in general complex-valued.
 
-With the moments in \cref{eq:photoprod_moments_meas}, the intensity
-can be written as a sum of three measured intensities, \ie\footnote{We
-use the same sign convention for the intensity components as in
-\cref{eq:photoprod_intensity_sum}.}
+With the moments in
+\crefrange{eq:photoprod_moments_H0_meas}{eq:photoprod_moments_H2_meas},
+the intensity can be written as a sum of three measured intensities,
+\ie\footnote{We use the same sign convention for the intensity
+components as in \cref{eq:photoprod_intensity_sum}.}
 \begin{equation}
   \label{eq:photoprod_intensity_meas_components}
   \intensity_\text{meas}(\Omega, \Phi)
@@ -881,14 +936,16 @@ with
   \Re{H_i^\text{meas}(L, M)\, Y_L^M(\Omega)} \times \begin{cases*}
     1             & for $i = 0$, \\
     -\cos(2 \Phi) & for $i = 1$, \\
-    -\sin(2 \Phi) & for $i = 2$.
+    -\sin(2 \Phi) & for $i = 2$,
   \end{cases*}
 \end{equation}
-The equation for $i = 0$ is equivalent to
-\cref{eq:diffraction_intensity_moments_meas}.  Note that
-$\intensity_0^\text{meas}$ is independent of~$\Phi$.  Also note that
-since $\eta(\Omega, \Phi)$ can be any function of~$\Phi$, the
-intensity components in \cref{eq:photoprod_intensity_meas} are not
+which is analogous to
+\cref{eq:photoprod_intensity_moments_unpol_general,eq:photoprod_intensity_moments_pol_general}
+for the physical intensity.  The equation for $i = 0$ corresponds to
+\cref{eq:diffraction_intensity_moments_meas} for the diffractive case.
+Note that $\intensity_0^\text{meas}$ is independent of~$\Phi$.  Also
+note that since $\eta(\Omega, \Phi)$ can be any function of~$\Phi$,
+the intensity components in \cref{eq:photoprod_intensity_meas} are not
 directly related to the ones in
 \cref{eq:photoprod_intensity_meas_components}.
 
