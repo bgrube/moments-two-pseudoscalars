@@ -108,10 +108,10 @@
 \NewDocumentCommand{\identMat}{s}  % identity matrix
 {%
   \IfBooleanTF{#1}%
-    {\ensuremath{\mat{1}}}%
+    {\ensuremath{\mat{I}}}%
     {\identMatNoStar}%
 }
-\newcommand*{\identMatNoStar}[2]{\ensuremath{\mat{1}^{#1 \times #2}}}  % identity matrix
+\newcommand*{\identMatNoStar}[1]{\ensuremath{\mat{I}_{#1}}}  % identity matrix
 \NewDocumentCommand{\zeroMat}{s}  % zero matrix
 {%
   \IfBooleanTF{#1}%

@@ -2389,14 +2389,14 @@ of~$\prescript{(j)}{}{\vphantom{\vect{H}}}\hat{\vect{H}}$,
 respectively.
 
 In \cref{eq:photoprod_data_sample_phys_moments_total},
-$\hat{\vect{H}}_\text{s}^*$~does not enter explicitly.  Hence, the
-conjugate Jacobian matrix is
+$\hat{\vect{H}}_\text{s}^*$~does not enter explicitly.  Consequently,
+the corresponding conjugate Jacobian matrix is
 \begin{equation}
   \tilde{\mat{J}}
-  = \pd{\vect{H}}{{\vect{H}_\text{meas}^*}}
-  = 0
+  = \pd{\hat{\vect{H}}_\text{tot}}{{\hat{\vect{H}}_\text{s}^*}}
+  = \zeroMat{n}{(n\, N_\text{s})}
 \end{equation}
-and the augmented Jacobian matrix becomes block-diagonal (see
+and the augmented Jacobian matrix hence becomes block-diagonal (see
 \cref{eq:J_augmented}), \ie
 \begin{equation}
   \label{eq:photoprod_data_sample_jacobian_aug}
@@ -2405,7 +2405,7 @@ and the augmented Jacobian matrix becomes block-diagonal (see
     \mat{J}   & \zeroMat* \\
     \zeroMat* & \mat{J}^*
   \end{pmatrix*}
-  \in \mathbb{C}^{(2n\, N_\text{s}) \times 2n}.
+  \in \mathbb{C}^{2n \times (2n\, N_\text{s})}.
 \end{equation}
 The Jacobian matrix is given by
 \begin{equation}
@@ -2426,7 +2426,7 @@ The Jacobian matrix is given by
     \ldots &
     \dpd{H_n^\text{tot}}{\rBrk[1]{\prescript{(N_\text{s})}{}{\vphantom{\vect{H}}}\hat{\vect{H}}}}
   \end{pmatrix}
-  \in \mathbb{C}^{(n\, N_\text{s}) \times n}
+  \in \mathbb{C}^{n \times (n\, N_\text{s})}
 \end{equation}
 with
 \begin{equation}
@@ -2447,7 +2447,7 @@ simple sum over the data samples, we have
 and consequently
 \begin{equation}
   \dpd{\hat{\vect{H}}_\text{tot}}{\rBrk[1]{\prescript{(j)}{}{\vphantom{\vect{H}}}\hat{\vect{H}}}}
-  = \identMat{n}{n}.
+  = \identMat{n}.
 \end{equation}
 Inserting this into \cref{eq:photoprod_data_sample_jacobian}, we
 obtain
@@ -2456,7 +2456,7 @@ obtain
   \mat{J}
   = \mat{J}^*
   = \begin{pmatrix}
-    \identMat{n}{n}, \ldots, \identMat{n}{n}
+    \identMat{n}, \ldots, \identMat{n}
   \end{pmatrix}.
 \end{equation}
 
