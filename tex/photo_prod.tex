@@ -1221,7 +1221,8 @@ Using similar arguments as in
 \cref{fn:diffraction_integral_matrix_perfect_det}, one can show that
 for a perfect detector with $\eta(\Omega, \Phi) = 1$,
 $\mat{I}^\text{acc}$ becomes a unit matrix, \ie the basis functions
-are orthonormal.
+are orthonormal.\todo{Show this explicitly and verify it numerically.
+This is related to the normalization issue.}
 
 As in the diffractive case, $\mat{I}^\text{acc}$~can be approximated
 using a Monte Carlo data sample with $N_\text{gen}$~events that are
@@ -1483,7 +1484,7 @@ In this expression, the moments~$\vect{H}$ are unknown parameters that
 determine the intensity distribution.
 
 To estimate the moments from the measured intensity distribution, we
-construct the extended likelihood function by normalizing the
+construct the extended likelihood function by normalizing the measured
 intensity distribution, \ie
 \begin{equation}
   \label{eq:photoprod_likelihood_1}
@@ -1494,7 +1495,7 @@ intensity distribution, \ie
   {\dint_{4 \pi}\!\!\!\! \dif{\Omega} \dint_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \eta(\Omega, \Phi)\, \intensity(\Omega, \Phi; \vect{H})}.
 \end{equation}
 Note that~$\mathcal{L}$ is a function of the (unknown)
-moments~$\vect{H}$, given a (constant) data sample with
+moments~$\vect{H}$, given the (constant) data sample with
 $N_\text{meas}$~events represented by $\set{\Omega_k, \Phi_k}$.  In
 \cref{eq:photoprod_likelihood_1}, $N_\text{pred}$ is the number of
 measured events predicted by the model and $\eta(\Omega, \Phi)$ is the
@@ -1535,7 +1536,9 @@ and
   = 0
   \qquad\text{for $i = 1, 2$}
 \end{equation}
-because of \cref{eq:photoprod_cos_sin_Phi_integrals}.}
+because of \cref{eq:photoprod_cos_sin_Phi_integrals}.}\todo{This
+should actually be $\rBrk[1]{1, 0, \ldots, 0}^T$. This connected to
+the normalization issue.}
 \begin{equation}
   \vect{I}_\text{acc}
   = \int_{4 \pi}\!\!\!\! \dif{\Omega} \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \vect{f}(\Omega, \Phi)
@@ -1557,7 +1560,8 @@ $(\cos\theta, \phi, \Phi)$ space.} and then pass these events through
 the detector-simulation, event-reconstruction, and event-selection
 chains.  From the remaining $N_\text{acc}$~accepted events, we
 calculate the elements of the acceptance integral vector
-using\todo{explain factor $4\pi$}
+using\todo{The correct integration volume is $8\pi^2$ not $4\pi$. This
+is probably related to the normalization issue.}
 \begin{equation}
   \label{eq:photoprod_acceptance_integral_vector}
   \vect{I}_\text{acc}
@@ -1652,30 +1656,37 @@ Although
 are easy to implement, in practice, the numerical maximization of the
 likelihood function using \textsc{Minuit} may often not converge.  One
 reason for this is that the intensity distribution in
-\cref{eq:photoprod_intensity_ml} is not guaranteed to be non-negative
-for all values of~$\vect{H}$.\footnote{This is in contrast to a
-partial-wave expansion as in \cref{eq:photoprod_intensity_components},
-which is a sum of squared absolute-values of coherent sums of
-partial-wave amplitudes and hence guarantees non-negativity of the
-intensity distribution.  However, for some background events, the
-intensity distribution, which models signal events only, may still
-become zero, leading to singularities in the likelihood function.}
-Even a single event in the data sample with a negative intensity value
-violates the assumptions underlying the maximum-likelihood approach
-and may hence derail the maximization of the likelihood function.  A
-simple way of circumventing this issue is to perform many fit attempts
-with random start values for~\vect{H}.
+\cref{eq:photoprod_intensity_ml} is not guaranteed to be positive
+definite for all values of~$\vect{H}$.\footnote{This is in contrast to
+a partial-wave expansion as in
+\cref{eq:photoprod_intensity_components}, which is a sum of squared
+absolute-values of coherent sums of partial-wave amplitudes and hence
+guarantees positive definiteness of the intensity distribution.
+However, for some background events, the intensity distribution, which
+models signal events only, may still become zero, leading to
+singularities in the likelihood function.}  Even a single event in the
+data sample with a negative intensity value violates the assumptions
+underlying the maximum-likelihood approach and may hence derail the
+maximization of the likelihood function.  As long as the intensity
+distribution for the best parameter estimates is positive, a simple
+way of trying to circumvent this issue is to perform many fit attempts
+with random start values for~\vect{H} to avoid parameter regions where
+the intensity becomes negative.  However, this is not always
+guaranteed.  For example, in the $\gamma\, p \to \pi^+ \pi^-\, p$
+channel the intensity distribution for the best parameter estimates is
+not positive definite in some $\pi^+ \pi^-$ mass regions.
 
 Particularly problematic for \textsc{Minuit} is the presence of
 negative-valued event weights as they appear in sideband-subtraction
-schemes.  Even in idealized Monte Carlo studies none of the fits
+schemes.  For example, in the $\gamma\, p \to \pi^+ \pi^-\, p$
+channel, even in idealized Monte Carlo studies none of the fits
 converged as soon as the polarized moments $H_{1,2}(L, M)$ were
 included as free parameters in the fit.  The reason for this behavior
 is not yet understood.  However, this issue can be circumvented as
 long as we can write the measured intensity distribution in the signal
 region in the form
 \begin{equation}
-  \intensity_\text{meas}(\Omega, \Phi)
+  \intensity_\text{meas}^\text{SR}(\Omega, \Phi)
   = \intensity_\text{meas}^\text{sig}(\Omega, \Phi) + \intensity_\text{meas}^\text{bkg}(\Omega, \Phi),
 \end{equation}
 where $\intensity_\text{meas}^\text{sig}(\Omega, \Phi)$ is the
@@ -1685,7 +1696,7 @@ background component.  Applying the moment operator in
 \cref{eq:photoprod_moment_operator} to the above equation, we exploit
 its linearity and obtain
 \begin{equation}
-  H_i^\text{meas}(L, M)
+  H_{i, \text{meas}}^\text{SR}(L, M)
   = \hat{\mathcal{H}}_i(L, M)\, \intensity_\text{meas}^\text{sig}(\Omega, \Phi)
   + \hat{\mathcal{H}}_i(L, M)\, \intensity_\text{meas}^\text{bkg}(\Omega, \Phi)
   = H_{i, \text{meas}}^\text{sig}(L, M) + H_{i, \text{meas}}^\text{bkg}(L, M).
@@ -1693,23 +1704,25 @@ its linearity and obtain
 According to \cref{eq:diffraction_phys_moments}, the physical moments
 are related linearly to the measured moments, such that
 \begin{equation}
-  \vect{H }
+  \vect{H}^\text{SR}
   = \rBrk[0]{\mat{I}^\text{acc}}^{-1}\, \sBrk{\vect{H}_\text{meas}^\text{sig} + \vect{H}_\text{meas}^\text{bkg}}
   = \vect{H}^\text{sig} + \vect{H}^\text{bkg}.
 \end{equation}
 
 In a sideband-subtraction scheme, negative event weights can hence be
-avoided by determining the estimates~$\hat{\vect{H}}^\text{sig}$ of
-the moments in the signal region and the
-estimates~$\hat{\vect{H}}^\text{bkg}$ of the moments in the background
+avoided by determining the estimates~$\hat{\vect{H}}^\text{SR}$ of the
+moments in the signal region and the
+estimates~$\hat{\vect{H}}^\text{SB}$ of the moments in the sideband
 region separately using the extended maximum-likelihood method and
 positive event weights.  The background subtraction then is performed
 at the level of the moments, \ie
 \begin{equation}
-  \hat{\vect{H}}
-  = \hat{\vect{H}}^\text{sig} - \hat{\vect{H}}^\text{bkg},
+  \hat{\vect{H}}^\text{sig}
+  = \hat{\vect{H}}^\text{SR} - r^\text{SR}_\text{SB}\, \hat{\vect{H}}^\text{SB},
 \end{equation}
-where the covariance matrix of~$\hat{\vect{H}}$ is given by
+where $r^\text{SR}_\text{SB}$ accounts for the relative normalization
+of the sideband to the signal region.  The covariance matrix
+of~$\hat{\vect{H}}^\text{sig}$ is given by
 \cref{eq:photoprod_data_sample_cov_augmented} derived in
 \cref{sec:photoprod:comb_data}.
 
