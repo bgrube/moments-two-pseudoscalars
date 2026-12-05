@@ -1244,16 +1244,26 @@ to
 This is equivalent to
 \cref{eq:diffraction_integral_matrix_mc_weighted}.
 
-Note that $f^\text{phys}_{2, L 0}(\Omega, \Phi) = 0$, which is
-equivalent to \cref{eq:photoprod_moment_2_M0}.  Hence,
-$\rBrk[0]{\mat{I}^\text{acc}}_{i j, L M\, L' M'}$ is singular.  To
-restore the invertibility of the acceptance integral matrix so that we
-can apply \cref{eq:diffraction_phys_moments}, the rows and columns
-that correspond to $f^\text{phys}_{2, L 0}$ and $f^\text{meas}_{2, L
-0}$ are removed from~$\mat{I}^\text{acc}$.  Likewise, the elements
-$\rBrk[0]{\hat{\vect{H}}}_{2, L 0}$ and
+Note that $f^\text{phys}_{2, L 0}(\Omega, \Phi) = 0 \quad \forall L$
+and the corresponding moments $H_2(L, 0)$ vanish according to
+\cref{eq:photoprod_moment_2_M0}.  Hence,
+$\rBrk[0]{\mat{I}^\text{acc}}_{i j, L M\, L' M'}$ is singular because
+the vanishing $f^\text{phys}_{2, L 0}$ basis functions produce zero
+columns.  To restore the invertibility of the acceptance integral
+matrix so that we can apply \cref{eq:diffraction_phys_moments}, the
+columns and rows that correspond to $f^\text{phys}_{2, L' 0}$ and
+$f^\text{meas}_{2, L 0}$ are removed from~$\mat{I}^\text{acc}$.
+Likewise, the elements $\rBrk[0]{\hat{\vect{H}}}_{2, L' 0}$ and
 $\rBrk[0]{\hat{\vect{H}}_\text{meas}}_{2, L 0}$ are removed
 from~$\hat{\vect{H}}$ and~$\hat{\vect{H}}_\text{meas}$, respectively.
+\todoInl{Removing $\rBrk[0]{\hat{\vect{H}}_\text{meas}}_{2, L 0}$ is
+an unnecessary assumption.  Even if the physical basis functions
+$f^\text{phys}_{2, L 0}(\Omega, \Phi)$ vanish, the corresponding
+measured moments can receive acceptance-induced contributions from
+other physical moments.  So the rows corresponding to
+$f^\text{meas}_{2, L 0}$ must not be removed from~$\mat{I}^\text{acc}$
+and the corresponding entries
+$\rBrk[0]{\hat{\vect{H}}_\text{meas}}_{2, L 0}$ must be kept.}
 
 Using the definition of the basis functions in
 \cref{eq:photoprod_meas_basis_fcn}, we rewrite
@@ -2260,8 +2270,8 @@ polarization~$P_\gamma$, the detection efficiency $\eta(\Omega,
 \Phi)$, and consequently also the acceptance integral
 matrix~$\mat{I}^\text{acc}$ are functions of time.
 
-Assume we have $N_\text{s}$~data samples, indexed
-by~$j$.\footnote{Each sample contains
+Assume we have $N_\text{s}$~data statistically independent samples,
+indexed by~$j$.\footnote{Each sample contains
 $\prescript{(j)}{}{N}_\text{meas}$~measured events, of which
 $\prescript{(j)}{}{N}_\text{sig}$~are measured signal events. These
 correspond to an acceptance-corrected number~$\prescript{(j)}{}{N}$ of
@@ -2289,8 +2299,9 @@ and use \cref{eq:complex_uncert_prop} to calculate the covariance
 matrix~$\prescript{(j)}{}{\vphantom{\vect{H}}}\hat{\underaccent{\bar}{\covMatSym}}_{\!\hat{\vect{H}}}$
 of~$\prescript{(j)}{}{\vphantom{\vect{H}}}\hat{\vect{H}}$.
 
-The total physical intensity distribution is given by the sum of the
-individual contributions from the data samples:
+Since the data samples are statistically independent, the total
+physical intensity distribution is given by the sum of the individual
+contributions from the data samples:
 \begin{equation}
   \label{eq:photoprod_data_sample_total_intensity}
   \intensity_\text{tot}(\Omega, \Phi)
@@ -2300,31 +2311,45 @@ individual contributions from the data samples:
   - \prescript{(j)}{}{\intensity_1}(\Omega)\, \prescript{(j)}{}{P_\gamma}\, \cos(2 \Phi)
   - \prescript{(j)}{}{\intensity_2}(\Omega)\, \prescript{(j)}{}{P_\gamma}\, \sin(2 \Phi),
 \end{equation}
-where we used \cref{eq:photoprod_intensity_sum}.  We obtain the
-moments of $\intensity_\text{tot}(\Omega, \Phi)$ by applying the
-moment operator in \cref{eq:photoprod_moment_operator} to both sides
-of \cref{eq:photoprod_data_sample_total_intensity}.  Using
-\cref{eq:photoprod_orthogonality_phi,eq:photoprod_moments_H0,eq:photoprod_moments_H12},
-we obtain
+where we used \cref{eq:photoprod_intensity_sum}.  Since in general
+$\prescript{(j)}{}{P_\gamma}$ differs between data samples, a single
+moment operator cannot be applied to $\intensity_\text{tot}(\Omega,
+\Phi)$.  Instead, the intensity distributions of each data sample are
+moment decomposed using the corresponding value of
+$\prescript{(j)}{}{P_\gamma}$, yielding (see
+\cref{eq:photoprod_intensity_moments_unpol,eq:photoprod_intensity_moments_pol})
+\begin{align}
+  \prescript{(j)}{}{\intensity_0}(\Omega)
+  ={}& \sum_{L M}^\infty \sqrt{\frac{2 L + 1}{4 \pi}}\, \prescript{(j)}{}{\vphantom{H}}\hat{H}_0(L, M)\, Y_L^M(\Omega)
+  \\
+  \prescript{(j)}{}{\intensity_{1, 2}}(\Omega)
+  ={}& -\sum_{L M}^\infty \sqrt{\frac{2 L + 1}{4 \pi}}\, \prescript{(j)}{}{\vphantom{H}}\hat{H}_{1, 2}(L, M)\, Y_L^M(\Omega).
+\end{align}
+Since the moment estimates are corrected for acceptance and
+polarization,\footnote{The moment values represent the case where
+$P_\gamma = 1$.} the total physical moments are simply the sum of the
+estimates from the individual data samples:
 \begin{equation}
   \label{eq:photoprod_data_sample_phys_moments_total}
   \hat{H}_i^\text{tot}(L, M)
   = \sum_{j = 1}^{N_\text{s}} \prescript{(j)}{}{\vphantom{H}}\hat{H}_i(L, M)
   \quad\text{or equivalently}\quad
   \hat{\vect{H}}_\text{tot}
-  = \sum_{j = 1}^{N_\text{s}} \prescript{(j)}{}{\vphantom{\vect{H}}}\hat{\vect{H}},
+  = \sum_{j = 1}^{N_\text{s}} \prescript{(j)}{}{\vphantom{\vect{H}}}\hat{\vect{H}}.
 \end{equation}
-\ie the total physical moments are simply the sum of the estimates
-from the individual data samples.  Note that this additive property
-does not apply to normalized moments (see
-\cref{sec:diffraction:moments_data_no_acc}).
+Note that this additive property applies only to unnormalized moments.
+Normalized moments (see
+\cref{fn:normalized_moments,sec:diffraction:unnormalized_to_normalized_moments})
+must be combined using yield-weighted averages, whereas moments
+normalized by luminosity to represent cross sections must be combined
+using luminosity-weighted averages.
 
 Before combining the moments from different data samples using the
 above equation, it is important to verify that the moment values are
 consistent across the data samples.  This can be done either by
 scaling the moments from the individual data samples such that the
-\Set[1]{\prescript{(j)}{}{\vphantom{\vect{H}}}\hat{H}_0(0, 0)} match
-or by comparing the normalized moments.
+\Set[1]{\prescript{(j)}{}{\vphantom{\vect{H}}}\hat{H}_0(0, 0)} have
+the same value or by comparing the normalized moments.
 
 To propagate the uncertainties from
 \Set[1]{\prescript{(j)}{}{\vphantom{\vect{H}}}\hat{\vect{H}}}
