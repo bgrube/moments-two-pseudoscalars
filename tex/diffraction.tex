@@ -829,7 +829,14 @@ We assume that the event weights~$w_i$ are normalized such that
 \end{equation}
 with $N_\text{sig}$~being the number of signal events, \ie the number
 of events after background subtraction.  Note that for unweighted
-events, $w_i = 1~ \forall i$ and hence $\hat{H}(0, 0) = N$.
+events, $w_i = 1~ \forall i$ and hence $\hat{H}(0, 0) = N$.  In
+addition, we assume that the event weights and any sideband
+normalization factors are not correlated with the moment estimators or
+with one another.\footnote{This assumption does not hold if, for
+example, the weights or normalization factors are estimated from fits
+to the same data used to estimate the moments.  In this case, the
+uncertainties and correlations of the weights or normalization factors
+must be taken into account.}
 
 The covariances of the $\hat{H}(L, M)$ are given by
 \begin{align}
@@ -1243,28 +1250,33 @@ because of the orthonormality of the spherical harmonics (see
   \end{equation}
   which is identical to \cref{eq:diffraction_integral_matrix_ideal}.
 }
-In this case, $\vect{H}_\text{meas} = \vect{H}$, as expected.
+In this case, $\vect{H}_\text{meas} = \vect{H}$, as expected.  For a
+realistic detector, $\eta(\Omega) \neq 1$ will break the orthogonality
+of the spherical harmonics.
 
-For a realistic detector, $\eta(\Omega) \neq 1$ will break the
-orthogonality of the spherical harmonics.  In this case, the diagonal
-elements of~$\mat{I}^\text{acc}$ represent the acceptance for the
-intensity distribution that corresponds to the respective $(L M)$
-quantum numbers.  The off-diagonal elements of~$\mat{I}^\text{acc}$
-are in general non-zero and are related to the indistinguishability of
-measured moments with $(L M)$ quantum numbers from the physical
-moments with $(L' M')$ due to the limited detection efficiency.  This
-indistinguishability between quantum-number combinations can be
-quantified by considering the normalized acceptance integral matrix
-\begin{equation}
-  \bar{\mat{I}}^\text{acc}
-  = \diag(\mat{I}^\text{acc})^{-1/2}\, \mat{I}^\text{acc}\, \diag(\mat{I}^\text{acc})^{-1/2},
-  \quad\text{or equivalently}\quad
-  \bar{I}^\text{acc}_{L M\, L' M'}
-  = \frac{I^\text{acc}_{L M\, L' M'}}{\sqrt{I^\text{acc}_{L M\, L M}}\, \sqrt{I^\text{acc}_{L' M'\, L' M'}}}.
-\end{equation}
-If the angular distributions for a pair of moments become
-indistinguishable in the accepted phase space, the corresponding
-off-diagonal elements of~$\bar{\mat{I}}^\text{acc}$ will approach~1.
+\todoInl{In contrast to PWA $\mat{I}^\text{acc}$ is not really the
+Gram matrix of the spherical harmonics in the accepted phase space.
+In general, the diagonal elements may be complex-valued and
+$\mat{I}^\text{acc}$ is not Hermitian.}
+% In this case, the diagonal elements of~$\mat{I}^\text{acc}$ represent
+% the acceptance for the intensity distribution that corresponds to the
+% respective $(L M)$ quantum numbers.  The off-diagonal elements
+% of~$\mat{I}^\text{acc}$ are in general non-zero and are related to the
+% indistinguishability of measured moments with $(L M)$ quantum numbers
+% from the physical moments with $(L' M')$ due to the limited detection
+% efficiency.  This indistinguishability between quantum-number
+% combinations can be quantified by considering the normalized
+% acceptance integral matrix
+% \begin{equation}
+%   \bar{\mat{I}}^\text{acc}
+%   = \diag(\mat{I}^\text{acc})^{-1/2}\, \mat{I}^\text{acc}\, \diag(\mat{I}^\text{acc})^{-1/2},
+%   \quad\text{or equivalently}\quad
+%   \bar{I}^\text{acc}_{L M\, L' M'}
+%   = \frac{I^\text{acc}_{L M\, L' M'}}{\sqrt{I^\text{acc}_{L M\, L M}}\, \sqrt{I^\text{acc}_{L' M'\, L' M'}}}.
+% \end{equation}
+% If the angular distributions for a pair of moments become
+% indistinguishable in the accepted phase space, the corresponding
+% off-diagonal elements of~$\bar{\mat{I}}^\text{acc}$ will approach~1.
 
 $\mat{I}^\text{acc}$~can be approximated using Monte Carlo
 integration.  To this end, we first generate $N_\text{gen}$~events
@@ -1331,9 +1343,9 @@ $L_\text{max}^\text{meas} > L_\text{max}$, from the data.  In this
 case, $\mat{I}^\text{acc}$ is a rectangular $m \times n$ complex
 matrix and the equation system in
 \cref{eq:diffraction_moments_meas_matrix} becomes
-overdetermined.\footnote{If $\mat{I}^\text{acc}$~has a column rank
-larger than~$n$.}  Such an equation system lacks an exact solution,
-but we can calculate an approximate solution using the Moore-Penrose
+overdetermined.\footnote{If $\mat{I}^\text{acc}$~has full rank
+of~$n$.}  Such an equation system lacks an exact solution, but we can
+calculate an approximate solution using the Moore-Penrose
 pseudo-inverse~$\rBrk[0]{\mat{I}^\text{acc}}^+ \in \mathbb{C}^{n
 \times m}$ of the acceptance integral matrix
 \ie
@@ -1344,6 +1356,16 @@ pseudo-inverse~$\rBrk[0]{\mat{I}^\text{acc}}^+ \in \mathbb{C}^{n
 \end{equation}
 which corresponds to the linear least-squares solution (see \eg
 Sec.~3.5.2 in \refCite{Grayer:1974cr}).
+\todoInl{Note that the pseudo-inverse solution only ensures that the
+residual vector $\vect{H}_\text{meas} - \mat{I}^\text{acc} \vect{H}$
+has minimal norm.  This does not account for the covariance of the
+measured moments.  To take this into account, one would need to use a
+generalized least-squares (GLS) approach that minimizes
+$(\vect{H}_\text{meas} - \mat{I}^\text{acc} \vect{H})^\dagger\,
+\mat{V}_\text{meas}^{-1}\, (\vect{H}_\text{meas} - \mat{I}^\text{acc}
+\vect{H})$, which incorporates the covariance matrix of the measured
+moments.  Note that GLS reduces to matrix inversion if
+$\mat{I}^\text{acc}$ is square and has full rank.}
 
 As already mentioned above, $\mat{I}^\text{acc}$~and
 $\vect{H}_\text{meas}$ are in general complex-valued.  However, the
