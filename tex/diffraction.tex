@@ -1348,8 +1348,8 @@ matrix and the equation system in
 overdetermined.\footnote{If $\mat{I}^\text{acc}$~has full rank
 of~$n$.}  Such an equation system lacks an exact solution, but we can
 calculate an approximate solution using the Moore-Penrose
-pseudo-inverse~$\rBrk[0]{\mat{I}^\text{acc}}^+ \in \mathbb{C}^{n
-\times m}$ of the acceptance integral matrix
+pseudoinverse~$\rBrk[0]{\mat{I}^\text{acc}}^+ \in \mathbb{C}^{n \times
+m}$ of the acceptance integral matrix
 \ie
 \begin{equation}
   \label{eq:diffraction_phys_moments_pseudo}
@@ -1358,7 +1358,7 @@ pseudo-inverse~$\rBrk[0]{\mat{I}^\text{acc}}^+ \in \mathbb{C}^{n
 \end{equation}
 which corresponds to the linear least-squares solution (see \eg
 Sec.~3.5.2 in \refCite{Grayer:1974cr}).
-\todoInl{Note that the pseudo-inverse solution only ensures that the
+\todoInl{Note that the pseudoinverse solution only ensures that the
 residual vector $\vect{H}_\text{meas} - \mat{I}^\text{acc} \vect{H}$
 has minimal norm.  This does not account for the covariance of the
 measured moments.  To take this into account, one would need to use a
@@ -1689,7 +1689,7 @@ where we have applied the rules from matrix calculus (see \eg\
 In case, \cref{eq:diffraction_phys_moments_pseudo} is used to
 calculate the physical moments, we obtain the corresponding
 expressions by replacing~$\rBrk[0]{\mat{I}^\text{acc}}^{-1}$ with the
-Moore-Penrose pseudo-inverse~$\rBrk[0]{\mat{I}^\text{acc}}^+$ in
+Moore-Penrose pseudoinverse~$\rBrk[0]{\mat{I}^\text{acc}}^+$ in
 \cref{eq:J_Hermitian_pseudo_moments,eq:J_augmented_moments}.
 
 Using the above expressions, along

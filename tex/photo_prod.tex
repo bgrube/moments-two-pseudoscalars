@@ -28,7 +28,7 @@ references here and will derive some equations.
   mediated by Reggeon exchange.  In this photoproduction process, an
   intermediate state~$X^0$ with well-defined quantum numbers is
   produced, which in the example given here decays into the
-  \etaOrPrPim channel.  (\Confer~\cref{fig:diffraction_etaprimepi}.)}%
+  \etaOrPrPiz channel.  (\Confer~\cref{fig:diffraction_etaprimepi}.)}%
   \label{fig:photoprod_etaprimepi}%
 \end{figure}
 
@@ -1228,10 +1228,12 @@ related to the normalization issue.}
 
 As in the diffractive case, $\mat{I}^\text{acc}$~can be approximated
 using a Monte Carlo data sample with $N_\text{gen}$~events that are
-uniformly distributed in the two-body phase space.\footnote{This means
-the events are uniformly distributed in the $(\cos\theta, \phi, \Phi)$
-space.}  After passing the Monte Carlo events through the detector
-simulation, event reconstruction, and event selection chains,
+uniformly distributed in the two-body phase space of the
+two-pseudoscalar system and in the photon polarization
+angle~$\Phi$.\footnote{Concretely, this means the events are uniformly
+distributed in the angular integration space spanned by $(\cos\theta,
+\phi, \Phi)$.}  After passing the Monte Carlo events through the
+detector simulation, event reconstruction, and event selection chains,
 $N_\text{acc}$~accepted events remain with weights \set{w_k}.  From
 these events, the acceptance integral matrix is calculated according
 to
@@ -1403,7 +1405,7 @@ This is because $\rBrk[0]{\hat{\vect{H}}_\text{meas}}_{0, 0 0} =
 N_\text{meas}$ (see \cref{eq:photoprod_norm_00}) and
 $N_\text{meas}$~is fixed and hence not a random variable.\footnote{In
 contrast, the covariances in \cref{eq:photoprod_H0_cov_unweighted} are
-non-zero in the case of weighed events because in this case
+non-zero in the case of weighted events because in this case
 $\rBrk[0]{\hat{\vect{H}}_\text{meas}}_{0, 0 0} = N_\text{sig}$ (see
 \cref{eq:photoprod_norm_00}) and for fixed~$N_\text{meas}$ the number
 of signal events is a random variable.}
@@ -2057,7 +2059,7 @@ angular distributions of the intensity components are shown in
   in~\subfloatLabel{fig:photoprod_study_weighted_intensity_sig}
   and~\subfloatLabel{fig:photoprod_study_weighted_intensity_bkg}.
   \subfloatLabel{fig:photoprod_study_weighted_discr_var_10M}~Distribution
-  of the discriminatory variable for the total Monte Carlo data sample
+  of the discriminating variable for the total Monte Carlo data sample
   in~\subfloatLabel{fig:photoprod_study_weighted_data_10M}.  The
   shaded regions indicate the signal and sidebands.}%
   \label{fig:photoprod_study_weighted}%
@@ -2082,7 +2084,7 @@ data sample containing \num{e7}~signal events and the same amount of
 background events.  \Cref{fig:photoprod_study_weighted_data_10M} shows
 the resulting angular distribution and
 \cref{fig:photoprod_study_weighted_discr_var_10M}  the distribution of
-the discriminatory variable.  As expected, we recover the angular
+the discriminating variable.  As expected, we recover the angular
 distribution of the signal component by applying the sideband
 subtraction (\confer
 \cref{fig:photoprod_study_weighted_data_sb_subtr_10M} with
@@ -2093,7 +2095,7 @@ subtraction (\confer
   \includegraphics[width=0.5\textwidth]{photoprod_weighted/no_acc_10M/dataSbSubtr}%
   \caption{Signal sample with $N_\text{sig} = \num{9974322.5}$ signal
   events obtained from \cref{fig:photoprod_study_weighted_data_10M} by
-  applying sideband subtraction using the discriminatory variable in
+  applying sideband subtraction using the discriminating variable in
   \cref{fig:photoprod_study_weighted_discr_var_10M}.  Compare to
   \cref{fig:photoprod_study_weighted_intensity_sig}.}%
   \label{fig:photoprod_study_weighted_data_sb_subtr_10M}%
@@ -2106,7 +2108,7 @@ efficiency in \cref{eq:photoprod_study_acc1}, which is shown in
 intensity distributions (see
 \cref{fig:photoprod_study_weighted_intensity_sig_acc,fig:photoprod_study_weighted_intensity_bkg_acc}),
 we randomly draw a sample of \num{1000}~events.  The distribution of
-the total sample in the discriminatory variable is shown in
+the total sample in the discriminating variable is shown in
 \cref{fig:photoprod_study_weighted_discr_var}, the corresponding
 angular distribution in \cref{fig:photoprod_study_weighted_data}.  The
 sample is used to calculate the values of the measured
@@ -2148,7 +2150,7 @@ augmented covariance matrix using the approach described in
   in~\subfloatLabel{fig:photoprod_study_weighted_intensity_sig}
   and~\subfloatLabel{fig:photoprod_study_weighted_intensity_bkg}.
   \subfloatLabel{fig:photoprod_study_weighted_discr_var}~Distribution
-  of the discriminatory variable for the total Monte Carlo data sample
+  of the discriminating variable for the total Monte Carlo data sample
   in~\subfloatLabel{fig:photoprod_study_weighted_data_10M}.  The
   shaded regions indicate the signal and sidebands.}%
   \label{fig:photoprod_study_weighted_input}%
