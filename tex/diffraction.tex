@@ -39,19 +39,19 @@ assume that the effect of the target spin is negligible and that all
 partial wave amplitudes are fully coherent.}
 \begin{equation}
   \label{eq:diffraction_intensity}
-  \intensity(\Omega; w, t)
+  \intensity(\Omega; \omega, t)
   = \frac{\dif{N}}{\dif{w}\, \dif{t}\, \dif{\Omega}}
-  = \Abs[3]{\sum_{\ell m}^\infty \prodAmp_{\ell\, m}(w, t)\, Y_\ell^m(\Omega)}^2
-  = \sum_{\substack{\ell m \\ \ell' m'}}^\infty Y_\ell^m(\Omega)\, \varrho^{\ell\, \ell'}_{m\, m'}(w, t)\, Y_{\ell'}^{m' *}(\Omega).
+  = \Abs[3]{\sum_{\ell m}^\infty \prodAmp_{\ell\, m}(\omega, t)\, Y_\ell^m(\Omega)}^2
+  = \sum_{\substack{\ell m \\ \ell' m'}}^\infty Y_\ell^m(\Omega)\, \varrho^{\ell\, \ell'}_{m\, m'}(\omega, t)\, Y_{\ell'}^{m' *}(\Omega).
 \end{equation}
 Here, $N$~is the number of produced events,\footnote{In an analysis of
 measured data, this would correspond to the acceptance-corrected
-number of measured events.} $w$~is the invariant mass of the
+number of measured events.} $\omega$~is the invariant mass of the
 two-(pseudo)scalar system, $t$~is the squared four-momentum
 transferred from the beam to the target particle, and $\Omega =
 (\theta, \phi)$ is the direction of one of the two (pseudo)scalar
 mesons the~$X$ decays into, measured in the Gottfried-Jackson rest
-frame of~$X$.  The $\prodAmp_{\ell\, m}(w, t)$ are the partial-wave
+frame of~$X$.  The $\prodAmp_{\ell\, m}(\omega, t)$ are the partial-wave
 amplitudes that correspond to an intermediate state with a spin given
 by the relative orbital angular momentum~$\ell$ between the
 two-(pseudo)scalar mesons and a spin projection~$m$ \wrt the beam
@@ -59,8 +59,8 @@ axis.  The partial-wave amplitudes form the spin-density matrix
 of~$X$:
 \begin{equation}
   \label{eq:diffraction_spin_dens_def}
-  \varrho^{\ell\, \ell'}_{m\, m'}(w, t)
-  = \prodAmp_{\ell\, m}(w, t)\, \prodAmp_{\ell'\, m'}^*(w, t),
+  \varrho^{\ell\, \ell'}_{m\, m'}(\omega, t)
+  = \prodAmp_{\ell\, m}(\omega, t)\, \prodAmp_{\ell'\, m'}^*(\omega, t),
 \end{equation}
 which by definition is Hermitian.  The angular distribution of the
 $X$~decay products is given by the spherical harmonics
@@ -104,10 +104,11 @@ In a partial-wave analysis, the partial-wave amplitudes
 $\prodAmp_{\ell\, m}$, which contain the information about the
 produced resonances~$X$, are determined by fitting the intensity model
 in \cref{eq:diffraction_intensity} to the measured
-$\Omega$~distribution in narrow $(w, t)$ cells taking into account the
-experimental acceptance.  Within each kinematic cell,
+$\Omega$~distribution in narrow $(\omega, t)$ cells taking into
+account the experimental acceptance.  Within each kinematic cell,
 $\prodAmp_{\ell\, m}$ is treated as constant.  To simplify notation,
-we hence will omit the~$w$ and $t$~dependencies in all formulas below.
+we hence will omit the~$\omega$ and $t$~dependencies in all formulas
+below.
 
 In addition to the partial-wave analysis, which decomposes the
 \emph{amplitudes} into spherical harmonics, we can exploit the fact
@@ -1382,8 +1383,16 @@ below).  If the physical moments estimated from data deviate from
 \cref{eq:diffraction_moment_real}, this may indicate that the detector
 model does not accurately reproduce the $\phi$-odd component of the
 detection efficiency.
-\todoInl{Imaginary parts of physical moments may be also caused by
-baryon and double-Regge contributions.}
+\todoInl{Unconstrained complex inversion introduces twice as many
+apparent degrees of freedom as the physical model permits.  A cleaner
+approach would be to define a real physical parameter vector, $h =
+(\Re{H_0}, \Re{H_1}, \Im{H_2})^T$, construct the corresponding complex
+design matrix, and solve a real generalized least-squares problem
+using the real and imaginary parts of the measured moments.  This
+enforces the symmetry exactly and generally improves numerical
+conditioning.}
+\todoInl{May imaginary parts of physical moments also be caused by
+baryon and double-Regge contributions?}
 
 
 \subsubsection{Estimation of measured moments and uncertainty propagation}%

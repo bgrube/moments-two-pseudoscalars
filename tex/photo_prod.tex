@@ -44,19 +44,19 @@ also footnote~6 in \refCite{Mathieu:2019fts}), and with Eq.~(A5)
 inserted.}\todo{Can we express this as $\abs{\text{amplitude}}^2$?}
 \begin{equation}
   \label{eq:photoprod_intensity}
-  \intensity(\Omega, \Phi; w, t)
+  \intensity(\Omega, \Phi; \omega, t)
   = \frac{\dif{N}}{\dif{w}\, \dif{t}\, \dif{\Omega}\, \dif{\Phi}}
   = \sum_{\substack{\ell m \\ \ell' m'}}^\infty
   Y_\ell^m(\Omega)~
   \dUnderbrace{\sum_{\substack{\lambda, \lambda' = \pm 1 \\ \mathclap{\lambda_1, \lambda_2 = \pm 1/2}}}
-  \prodAmp^\ell_{\!m\, \lambda; \lambda_1\, \lambda_2}(w, t)\,
+  \prodAmp^\ell_{\!m\, \lambda; \lambda_1\, \lambda_2}(\omega, t)\,
   \varrho^\gamma_{\lambda\, \lambda'}(\Phi)\,
-  \prodAmp^{\ell' *}_{\!m'\, \lambda'; \lambda_1\, \lambda_2}(w, t)}{\equiv \varrho^{\ell\, \ell'}_{m\, m'}(w, t, \Phi)}~
+  \prodAmp^{\ell' *}_{\!m'\, \lambda'; \lambda_1\, \lambda_2}(\omega, t)}{\equiv \varrho^{\ell\, \ell'}_{m\, m'}(\omega, t, \Phi)}~
   Y_{\ell'}^{m' *}(\Omega).
 \end{equation}
 Here, $N$~is the number of produced events,\footnote{In an analysis of
 measured data, this would correspond to the acceptance-corrected
-number of measured events.} $w$~is the invariant mass of the
+number of measured events.} $\omega$~is the invariant mass of the
 two-(pseudo)scalar system, $t$~is the squared four-momentum
 transferred from the beam to the target particle, $\Omega = (\theta,
 \phi)$ is the direction of one of the two (pseudo)scalar mesons
@@ -64,9 +64,9 @@ the~$X$ decays into, defined in the Gottfried-Jackson or helicity rest
 frame of~$X$, and~$\Phi$ is the azimuthal angle between the
 polarization vector of the linearly polarized photon and the reaction
 plane in the $X$~rest frame.  The $\prodAmp^\ell_{\!m\, \lambda;
-\lambda_1\, \lambda_2}(w, t)$ are the partial-wave amplitudes that
-correspond to an intermediate state with a spin, which is given by the
-relative orbital angular momentum~$\ell$ between the
+\lambda_1\, \lambda_2}(\omega, t)$ are the partial-wave amplitudes
+that correspond to an intermediate state with a spin, which is given
+by the relative orbital angular momentum~$\ell$ between the
 two-(pseudo)scalar mesons, and a spin projection~$m$ \wrt the chosen
 quantization axis (Gottfried-Jackson frame: beam direction; helicity
 frame: momentum direction of~$X$).  This intermediate state is
@@ -77,9 +77,10 @@ of the $X$~decay products is given by the spherical harmonics
 $Y_\ell^m(\Omega)$~\cite{wikipedia:sphericalHarm} and the dependence
 on the polarization angle~$\Phi$ is given by the photon spin-density
 matrix~$\varrho^\gamma_{\lambda\, \lambda'}(\Phi)$.  In
-\cref{eq:photoprod_intensity}, $\varrho^{\ell\, \ell'}_{m\, m'}(w, t,
-\Phi)$ is the spin-density matrix element of~$X$ defined analogously
-to the diffractive case in \cref{eq:diffraction_spin_dens_def}.
+\cref{eq:photoprod_intensity}, $\varrho^{\ell\, \ell'}_{m\,
+m'}(\omega, t, \Phi)$ is the spin-density matrix element of~$X$
+defined analogously to the diffractive case in
+\cref{eq:diffraction_spin_dens_def}.
 
 Using the fact that the three Pauli matrices $\vec{\mat{\upsigma}} =
 (\mat{\upsigma}_1, \mat{\upsigma}_2, \mat{\upsigma}_3)^T$ and
@@ -111,18 +112,18 @@ Hence, for linearly polarized photons, the intensity distribution in
 terms:\footnote{See Eq.~(B4) in \refCite{Mathieu:2019fts}.}
 \begin{equation}
   \label{eq:photoprod_intensity_sum}
-  \intensity(\Omega, \Phi; w, t)
-  = \intensity_0(\Omega; w, t)
-  - \intensity_1(\Omega; w, t)\, P_\gamma\, \cos(2 \Phi)
-  - \intensity_2(\Omega; w, t)\, P_\gamma\, \sin(2 \Phi)
+  \intensity(\Omega, \Phi; \omega, t)
+  = \intensity_0(\Omega; \omega, t)
+  - \intensity_1(\Omega; \omega, t)\, P_\gamma\, \cos(2 \Phi)
+  - \intensity_2(\Omega; \omega, t)\, P_\gamma\, \sin(2 \Phi)
 \end{equation}
 with the intensity components
 \begin{equation}
   \label{eq:photoprod_intensity_components}
-  \intensity_i(\Omega; w, t)
+  \intensity_i(\Omega; \omega, t)
   = \sum_{\substack{\ell m \\ \ell' m'}}^\infty
   Y_\ell^m(\Omega)\,
-  \prescript{i}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(w, t)\,
+  \prescript{i}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(\omega, t)\,
   Y_{\ell'}^{m' *}(\Omega);
   \quad i = 0, 1, 2
 \end{equation}
@@ -137,46 +138,46 @@ from Eq.~(A10) to Eq.~(A11) in \refCite{Mathieu:2019fts}.  Note that
 by mistake, Eq.~(A10) is missing the sum over~$\lambda'$.}
 \begin{align}
   \label{eq:photoprod_rho_0}
-  \prescript{0}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(w, t)
+  \prescript{0}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(\omega, t)
   ={}& \frac{1}{2}\quad \sum_{\substack{\lambda = \pm 1 \\ \mathclap{\lambda_1, \lambda_2 = \pm 1/2}}}
-  \prodAmp^\ell_{\!m\, \lambda; \lambda_1\, \lambda_2}(w, t)\,
-  \prodAmp^{\ell' *}_{\!m'\, \lambda; \lambda_1\, \lambda_2}(w, t)
+  \prodAmp^\ell_{\!m\, \lambda; \lambda_1\, \lambda_2}(\omega, t)\,
+  \prodAmp^{\ell' *}_{\!m'\, \lambda; \lambda_1\, \lambda_2}(\omega, t)
   \\
   \label{eq:photoprod_rho_1}
-  \prescript{1}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(w, t)
+  \prescript{1}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(\omega, t)
   ={}& \frac{1}{2}\quad \sum_{\substack{\lambda = \pm 1 \\ \mathclap{\lambda_1, \lambda_2 = \pm 1/2}}}
-  \prodAmp^\ell_{\!m\, {-\lambda}; \lambda_1\, \lambda_2}(w, t)\,
-  \prodAmp^{\ell' *}_{\!m'\, \lambda; \lambda_1\, \lambda_2}(w, t)
+  \prodAmp^\ell_{\!m\, {-\lambda}; \lambda_1\, \lambda_2}(\omega, t)\,
+  \prodAmp^{\ell' *}_{\!m'\, \lambda; \lambda_1\, \lambda_2}(\omega, t)
   \\
   \label{eq:photoprod_rho_2}
-  \prescript{2}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(w, t)
+  \prescript{2}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(\omega, t)
   ={}& \frac{\imag}{2}\quad \sum_{\substack{\lambda = \pm 1 \\ \mathclap{\lambda_1, \lambda_2 = \pm 1/2}}}
   \lambda\,
-  \prodAmp^\ell_{\!m\, {-\lambda}; \lambda_1\, \lambda_2}(w, t)\,
-  \prodAmp^{\ell' *}_{\!m'\, \lambda; \lambda_1\, \lambda_2}(w, t).
+  \prodAmp^\ell_{\!m\, {-\lambda}; \lambda_1\, \lambda_2}(\omega, t)\,
+  \prodAmp^{\ell' *}_{\!m'\, \lambda; \lambda_1\, \lambda_2}(\omega, t).
 \end{align}
 Using the above, the spin-density matrix elements of~$X$ in
 \cref{eq:photoprod_intensity} are given by
 \begin{equation}
   \label{eq:photoprod_spin_dens_sum}
-  \varrho^{\ell\, \ell'}_{m\, m'}(w, t, \Phi)
-  = \prescript{0}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(w, t)
-  - \prescript{1}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(w, t)\, P_\gamma\, \cos(2 \Phi)
-  - \prescript{2}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(w, t)\, P_\gamma\, \sin(2 \Phi).
+  \varrho^{\ell\, \ell'}_{m\, m'}(\omega, t, \Phi)
+  = \prescript{0}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(\omega, t)
+  - \prescript{1}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(\omega, t)\, P_\gamma\, \cos(2 \Phi)
+  - \prescript{2}{}{\varrho}^{\ell\, \ell'}_{m\, m'}(\omega, t)\, P_\gamma\, \sin(2 \Phi).
 \end{equation}
 
 Note that in \cref{eq:photoprod_intensity_sum}, the $\Phi$~dependence
 is separated, \ie neither the $\intensity_i$ nor the
 $\prescript{i}{}{\varrho}^{\ell\, \ell'}_{m\, m'}$ depend on~$\Phi$.
-The three intensity components $\intensity_i(\Omega; w, t)$ (as well
+The three intensity components $\intensity_i(\Omega; \omega, t)$ (as well
 as the three spin-density matrix components in
 \cref{eq:photoprod_spin_dens_sum}) are modulated by different
 $\Phi$~dependences.  From \cref{eq:photoprod_intensity_sum} follows
 that
 \begin{equation}
   \label{eq:photoprod_unpolarized_intensity}
-  \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \intensity(\Omega, \Phi; w, t)
-  = 2 \pi\, \intensity_0(\Omega; w, t)
+  \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \intensity(\Omega, \Phi; \omega, t)
+  = 2 \pi\, \intensity_0(\Omega; \omega, t)
 \end{equation}
 because
 \begin{equation}
@@ -187,14 +188,14 @@ because
   \int_{-\pi}^{+\pi}\hspace{-1.2em} \dif{\Phi}\, \sin(2 \Phi)
   = 0.
 \end{equation}
-This means that $\intensity_0(\Omega; w, t)$ corresponds---up to a
-factor of $2 \pi$---to the unpolarized intensity distribution and is
+This means that $\intensity_0(\Omega; \omega, t)$ corresponds---up to
+a factor of $2 \pi$---to the unpolarized intensity distribution and is
 equivalent to the intensity for the diffractive case in
 \cref{eq:diffraction_intensity}.  The other two components
-$\intensity_{1, 2}(\Omega; w, t)$ represent additional information
-that is accessible in photoproduction with linearly polarized beam.
-They depend on the photon polarization and are hence modulated by
-different $\Phi$~dependences.  Note that the functions
+$\intensity_{1, 2}(\Omega; \omega, t)$ represent additional
+information that is accessible in photoproduction with linearly
+polarized beam.  They depend on the photon polarization and are hence
+modulated by different $\Phi$~dependences.  Note that the functions
 $\cBrk[1]{u_0(\Phi), u_1(\Phi), u_2(\Phi)} = \cBrk[1]{1, \cos(2 \Phi),
 \sin(2 \Phi)}$ that modulate the intensity components constitute an
 orthogonal set of functions, \ie
@@ -207,10 +208,11 @@ orthogonal set of functions, \ie
 
 Like for the diffractive case, the partial-wave analysis as well as
 the moment decomposition are performed in narrow kinematic cells in
-the $(w, t)$ plane, assuming that within each cell all quantities are
-in good approximation independent of~$w$ and~$t$.  To simplify
-notation we hence omit the~$w$ and $t$~dependencies in all formulas
-below, \ie the given formulas are valid in a given $(w, t)$ cell.
+the $(\omega, t)$ plane, assuming that within each cell all quantities
+are in good approximation independent of~$\omega$ and~$t$.  To
+simplify notation we hence omit the~$\omega$ and $t$~dependencies in
+all formulas below, \ie the given formulas are valid in a given
+$(\omega, t)$ cell.
 
 Analogously to the diffractive case, we decompose the intensity in
 \cref{eq:photoprod_intensity_sum} into spherical harmonics by
@@ -315,9 +317,8 @@ quantum-number combinations, for which $\ell' + L + \ell =
 \leq \ell' + L$, and $m = m' + M$.  This means that if the
 partial-wave amplitudes vanish for $\ell, \ell' > \ell_\text{max}$ the
 moments~$H_i(L, M)$ will vanish $L > 2 \ell_\text{max}$.
-
-\todo{Add formula to calculate the number of real-valued moment parameters and the number of real-valued amplitude parameters.}
-
+\todoInl{Add formula to calculate the number of real-valued moment
+parameters and the number of real-valued amplitude parameters.}
 
 
 \subsection{Symmetry properties of moments}%
